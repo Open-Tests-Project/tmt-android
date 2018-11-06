@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_screen_orientation">KEY_SCREEN_ORIENTATION</string>
+    <string name="key_vibration">KEY_VIBRATION</string>
+    <string name="key_suono_errore">KEY_SUONO_ERRORE</string>
+    <string name="key_suono_corretto">KEY_SUONO_CORRETTO</string>
+    <string name="key_small_screen">KEY_SMALL_SCREEN</string>
+    <string name="key_resolution">KEY_RESOLUTION</string>
+    <string name="key_tieni_traccia">KEY_TIENI_TRACCIA</string>
+    <string name="key_volume">KEY_VOLUME</string>
+    <string name="key_linea_mano">KEY_LINEA_MANO</string>
+    <string name="key_bottoni_accesso_rapido">KEY_BOTTONI_ACCESSO_RAPIDO</string>
+    <string name="key_preference_category">KEY_PREFERENCE_CATEGORY</string>
+    <string name="key_preferencecategory_effetti">KEY_PREFERENCECATEGORY_EFFETTI</string>
+</resources>
