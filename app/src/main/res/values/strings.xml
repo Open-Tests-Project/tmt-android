@@ -112,9 +112,9 @@
 		contact:\nzsimolabs@gmail.com</string>
 		<string name="start_entire_procedute">Entire procedure</string>
 		<string name="toast_prova_completa">For the entire procedure, back to the home page</string>
-		<string name="versione_app">1.2</string>
+		<string name="versione_app" translatable="false">1.2</string>
 		<string name="make_donation">Make a donation</string>
-	<string name="key_donazione_preference">KEY_DONAZIONE_PREFERENCEa</string>
+	<string name="key_donazione_preference" translatable="false">KEY_DONAZIONE_PREFERENCE</string>
 	<string name="donazione_summary">This application is free and without advertising.
 	    If it is helpful and if you deem it appropriate, 
 	    you can contribute to the work of the developer making a donation.	    
@@ -125,7 +125,7 @@
 	 <string name="grazie_donazione">Thanks for donating!</string>
 	  <string name="donazione_operazione_annullata">Operation canceled</string>
 	   <string name="contribuisci">Contribute</string>
-	   <string name="app_name_short">TMT</string>
+	   <string name="app_name_short" translatable="false">TMT</string>
 	  <string name="vuoi_terminare_test">Really want to go back?</string>
 	  <string name="si">Yes</string> 
 
