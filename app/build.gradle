@@ -1,15 +1,12 @@
 apply plugin: 'com.android.application'
-
 android {
     compileSdkVersion 8
     buildToolsVersion "28.0.3"
-
     defaultConfig {
         applicationId "com.zsimo.trailmakingtest"
         minSdkVersion 7
-        targetSdkVersion 11
+        targetSdkVersion 26
     }
-
     buildTypes {
         release {
             minifyEnabled false
@@ -22,4 +19,9 @@ android {
         // but continue the build even when errors are found:
         abortOnError false
     }
+    productFlavors {
+    }
+}
+
+dependencies {
 }
