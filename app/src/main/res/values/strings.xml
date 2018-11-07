@@ -45,16 +45,16 @@
 	<string name="tieni_traccia_summary">Keep track of the circles properly selected
 	</string>
 	<string name="spiega_B">Congratulations, you finished the first part! In
-		the second part you must connect the circles by following either the
-		order number and order of letters, as quickly as you can. The line
+		the second part you must connect the circles by following the
+		order of number and the order of letters, as quickly as you can. The line
 		will follow this path: 1-A-2-B-3-C. You will first see a demonstration
 		in the sequence from 1 to D. Touch the screen to continue</string>
 	<string name="inizio_prova_b">Start Part B</string>
-	<string name="prova_terminata">Prova terminata</string>
+	<string name="prova_terminata">Test finished</string>
 	<string name="prova_terminata_grazie">Thank you for partecipating in the experiment.
 	\nPlease alert the experimenter that you are done.</string>
 	<string name="risultati">Score</string>
-	<string name="nome_partecipante">Partecipant name:</string>
+	<string name="nome_partecipante">Participant name:</string>
 	<string name="tempo_parte_a">Time for part A:</string>
 	<string name="tempo_parte_b">Time for part B:</string>
 	<string name="home">Home</string>
