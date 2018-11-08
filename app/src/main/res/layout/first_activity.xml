@@ -43,10 +43,10 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/text_view_participant_name"
         android:layout_marginTop="10dp"
-        android:inputType="textPersonName" >
+        android:inputType="textPersonName"
+        android:textColor="@android:color/background_light">
 
-        <requestFocus>
-        </requestFocus>
+        <requestFocus></requestFocus>
     </EditText>
 
     <Button

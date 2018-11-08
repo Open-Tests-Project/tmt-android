@@ -8,39 +8,37 @@
     <ScrollView
         android:id="@+id/scroll_view"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" >
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:id="@+id/linearLayout1"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical" >
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/text_view_spiega_titolo"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"                
+                android:layout_height="wrap_content"
                 android:background="#0e410e"
-         		android:textColor="#fff"
-         		android:textSize="24sp"
-         		android:textStyle="bold" >
-            </TextView>
+                android:textColor="#fff"
+                android:textSize="24sp"
+                android:textStyle="bold"></TextView>
 
-             <View
-	         android:id="@+id/linea_bianca"
-	         android:layout_width="match_parent"
-	         android:layout_height="2dp"
-	         android:layout_below="@id/text_view_spiega_titolo"
-	         android:background="#fff" />
-             
-             
+            <View
+                android:id="@+id/linea_bianca"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_below="@id/text_view_spiega_titolo"
+                android:background="#fff" />
+
+
             <TextView
                 android:id="@+id/text_view_spiega"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:textColor="#fff"
-                android:textSize="18sp" >
-            </TextView>
+                android:textColor="@android:color/black"
+                android:textSize="18sp"></TextView>
         </LinearLayout>
     </ScrollView>
 
