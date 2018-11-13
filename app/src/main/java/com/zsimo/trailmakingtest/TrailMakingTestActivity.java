@@ -124,7 +124,7 @@ public class TrailMakingTestActivity extends Activity implements
 		chrono_A_text = prefs.getString(KEY_CHRONO_A, "");
 		chrono_B_text = prefs.getString(KEY_CHRONO_B, "");
 		nome_partecipante = prefs.getString(KEY_NOME_PARTECIPANTE, "");
-		chrono_A = (Chronometer) findViewById(R.id.chrono);
+		chrono_A = (Chronometer) findViewById(R.id.chrono_a);
 		chrono_B = (Chronometer) findViewById(R.id.chrono_b);
 		error = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
 		error_sound = error.load(this, R.raw.errore, 1);
