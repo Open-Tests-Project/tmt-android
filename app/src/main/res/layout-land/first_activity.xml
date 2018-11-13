@@ -4,28 +4,28 @@
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
     android:background="#111838"
-    android:orientation="vertical" >
-    
-     <TextView
-         android:id="@+id/text_view_titolo"
-         android:layout_width="match_parent"
-         android:layout_height="wrap_content"
-         android:layout_centerHorizontal="true"
-         android:background="#0e410e"
-         android:gravity="center"
-         android:text="@string/app_name"
-         android:textColor="#fff"
-         android:textSize="24sp"
-         android:textStyle="bold" >
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/text_view_titolo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:background="#0e410e"
+        android:gravity="center"
+        android:text="@string/app_name"
+        android:textColor="#fff"
+        android:textSize="24sp"
+        android:textStyle="bold">
 
     </TextView>
 
-     <View
-         android:id="@+id/linea_bianca"
-         android:layout_width="match_parent"
-         android:layout_height="2dp"
-         android:layout_below="@id/text_view_titolo"
-         android:background="#fff" />
+    <View
+        android:id="@+id/linea_bianca"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_below="@id/text_view_titolo"
+        android:background="#fff" />
 
     <TextView
         android:id="@+id/text_view_participant_name"
@@ -43,24 +43,22 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/text_view_participant_name"
         android:layout_marginTop="5dp"
-        android:inputType="textPersonName" >
+        android:inputType="textPersonName">
 
-        <requestFocus>
-        </requestFocus>
+        <requestFocus></requestFocus>
     </EditText>
 
     <Button
         android:id="@+id/button_start"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
         android:layout_margin="30dp"
-        android:minHeight="80dp"
         android:minWidth="80dp"
-        android:textColor="#f00"
-        android:text="@string/start_entire_procedute" >
-    </Button>
+        android:minHeight="80dp"
+        android:text="@string/start_entire_procedute"
+        android:textColor="#f00"></Button>
 
     <LinearLayout
         android:id="@+id/linear_layout_accesso_diretto"
@@ -68,46 +66,42 @@
         android:layout_height="wrap_content"
         android:layout_alignBottom="@+id/button_start"
         android:orientation="vertical"
-        android:visibility="invisible" >
+        android:visibility="invisible">
 
         <LinearLayout
             android:id="@+id/linearLayout2"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent" >
+            android:layout_height="match_parent">
 
             <Button
                 android:id="@+id/button_dimostrazione_A"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/dimostrazione_a" >
-            </Button>
+                android:text="@string/dimostrazione_a"></Button>
 
             <Button
                 android:id="@+id/button_prova_A"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/parte_A" >
-            </Button>
+                android:text="@string/parte_A"></Button>
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/linearLayout1"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent" >
+            android:layout_height="match_parent">
 
             <Button
                 android:id="@+id/button_dimostrazione_B"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/dimostrazione_b" >
-            </Button>
+                android:text="@string/dimostrazione_b"></Button>
 
             <Button
                 android:id="@+id/button_prova_B"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/parte_B" >
-            </Button>
+                android:text="@string/parte_B"></Button>
         </LinearLayout>
     </LinearLayout>
 
