@@ -112,7 +112,7 @@
 		contact:\nzsimolabs@gmail.com</string>
 		<string name="start_entire_procedute">Entire procedure</string>
 		<string name="toast_prova_completa">For the entire procedure, back to the home page</string>
-		<string name="versione_app" translatable="false">1.2</string>
+		<string name="versione_app" translatable="false">1.3</string>
 		<string name="make_donation">Make a donation</string>
 	<string name="key_donazione_preference" translatable="false">KEY_DONAZIONE_PREFERENCE</string>
 	<string name="donazione_summary">This application is free and without advertising.
