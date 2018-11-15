@@ -28,16 +28,28 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 	static final int REQUEST_FOR_RESULT = 1;
 	static String nome_partecipante = "";
 	static boolean visualizza_bottoni;
+    static String title = "";
 	public static boolean finish;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		setContentView(R.layout.first_activity);		
-		
-		closeOptionsMenu();	
-		
-		SharedPreferences shared_preference = PreferenceManager.getDefaultSharedPreferences(this);		
+		setContentView(R.layout.first_activity);
+
+
+        /**
+         * Add in the main activity title the app full version (name + version code)
+         * @author Simone Sacchi
+         * @version 2018/10/15
+         */
+        String versionCode = String.valueOf(BuildConfig.VERSION_CODE);
+        String versionName = BuildConfig.VERSION_NAME;
+        String title = getString(R.string.app_name_short_title, versionName, versionCode);
+        setTitle(title);
+
+		closeOptionsMenu();
+
+		SharedPreferences shared_preference = PreferenceManager.getDefaultSharedPreferences(this);
 		shared_preference.registerOnSharedPreferenceChangeListener(this);
 		edit_text = (EditText) findViewById(R.id.edit_text_partecipant_name);
 		start = (Button) findViewById(R.id.button_start);
@@ -47,21 +59,21 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 		dimostrazione_B = (Button)findViewById(R.id.button_dimostrazione_B);
 		prova_B = (Button)findViewById(R.id.button_prova_B);
 		finish = false;
-		
+
 //		Settings.setDefaultOrientation();
-			 
+
 		visualizza_bottoni = shared_preference.getBoolean(getString(R.string.key_bottoni_accesso_rapido), false);
 		if (visualizza_bottoni){
 			linear_layout_bottoni.setVisibility(LinearLayout.VISIBLE);
-		}		
+		}
 		else{
 			linear_layout_bottoni.setVisibility(LinearLayout.INVISIBLE);
 		}
-			
-				
+
+
 		start.setOnClickListener(new View.OnClickListener() {
 			@Override
-			public void onClick(View arg0) {							
+			public void onClick(View arg0) {
 				nome_partecipante = /*nome_partecipante+*/edit_text.getText().toString();
 				Intent intent = new Intent(getApplicationContext(),Spiega.class);
 //				intent.putExtra(KEY_NOME_PARTECIPANTE, nome_partecipante);
@@ -69,11 +81,11 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 				VariabiliBooleane.prova_A_finita = false;
 				VariabiliBooleane.prova_B_finita = false;
 				VariabiliBooleane.esegui_test_completo = true;
-//				
-			
+//
+
 			}
 		});
-		dimostrazione_A.setOnClickListener(new View.OnClickListener() {			
+		dimostrazione_A.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View arg0) {
 				VariabiliBooleane.prova_A_finita = false;
@@ -82,7 +94,7 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 				startActivityForResult(intent, REQUEST_FOR_RESULT);
 			}
 		});
-		prova_A.setOnClickListener(new View.OnClickListener() {			
+		prova_A.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View arg0) {
 				VariabiliBooleane.prova_A_finita = false;
@@ -91,7 +103,7 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 				startActivityForResult(intent, REQUEST_FOR_RESULT);
 			}
 		});
-		dimostrazione_B.setOnClickListener(new View.OnClickListener() {			
+		dimostrazione_B.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View arg0) {
 				VariabiliBooleane.prova_A_finita = true;
@@ -100,7 +112,7 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 				startActivityForResult(intent, REQUEST_FOR_RESULT);
 			}
 		});
-		prova_B.setOnClickListener(new View.OnClickListener() {			
+		prova_B.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View arg0) {
 				VariabiliBooleane.prova_A_finita = true;
@@ -109,7 +121,7 @@ public class FirstActivity extends Activity implements OnSharedPreferenceChangeL
 				startActivityForResult(intent, REQUEST_FOR_RESULT);
 			}
 		});
-	}	
+	}
 
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
