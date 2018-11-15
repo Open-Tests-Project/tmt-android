@@ -409,6 +409,8 @@ public class TrailMakingTestActivity extends Activity implements
 						correct.play(correct_sound, VOL_CORRECT, VOL_CORRECT, 0, 0, 1);
 					}
 					linee_tracciate[1] = true;
+
+
 					if (!VariabiliBooleane.prova_A_finita) {
 						chrono_A.start();
 					} else {
