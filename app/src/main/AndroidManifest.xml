@@ -4,8 +4,6 @@
     android:versionCode="10"
     android:versionName="1.3" >
 
-    <uses-sdk android:targetSdkVersion="11" />
-
     <uses-permission android:name="android.permission.VIBRATE" >
     </uses-permission>
 
