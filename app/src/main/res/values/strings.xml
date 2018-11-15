@@ -126,6 +126,7 @@
 	  <string name="donazione_operazione_annullata">Operation canceled</string>
 	   <string name="contribuisci">Contribute</string>
 	   <string name="app_name_short" translatable="false">TMT</string>
+	   <string name="app_name_short_title" translatable="false">TMT %1$s.%2$s</string>
 	  <string name="vuoi_terminare_test">Really want to go back?</string>
 	  <string name="si">Yes</string> 
 
