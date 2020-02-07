@@ -7,9 +7,9 @@
 
 	<Button
 		android:id="@+id/button1"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="240dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="140dp"
 		android:layout_marginTop="204dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="1"
@@ -19,10 +19,10 @@
 
 	<Button
 		android:id="@+id/button2"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="299dp"
-		android:layout_marginTop="430dp"
+		android:layout_marginTop="330dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="2"
 		android:textColor="#fff"
@@ -31,8 +31,8 @@
 
 	<Button
 		android:id="@+id/button3"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="10dp"
 		android:layout_marginTop="400dp"
 		android:background="@drawable/cerchio_drawable_grande"
@@ -43,8 +43,8 @@
 
 	<Button
 		android:id="@+id/button4"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="10dp"
 		android:layout_marginTop="10dp"
 		android:background="@drawable/cerchio_drawable_grande"
@@ -55,8 +55,8 @@
 
 	<Button
 		android:id="@+id/button5"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="30dp"
 		android:layout_marginTop="201dp"
 		android:background="@drawable/cerchio_drawable_grande"
@@ -67,10 +67,10 @@
 
 	<Button
 		android:id="@+id/button6"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="411dp"
-		android:layout_marginTop="5dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="450dp"
+		android:layout_marginTop="100dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="6"
 		android:textColor="#fff"
@@ -79,8 +79,8 @@
 
 	<Button
 		android:id="@+id/button7"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="166dp"
 		android:layout_marginTop="50dp"
 		android:background="@drawable/cerchio_drawable_grande"
@@ -91,9 +91,9 @@
 
 	<Button
 		android:id="@+id/button8"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="533dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="433dp"
 		android:layout_marginTop="303dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="8"
@@ -103,9 +103,9 @@
 
 	<Button
 		android:id="@+id/button9"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="620dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="560dp"
 		android:layout_marginTop="99dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="9"
@@ -115,10 +115,10 @@
 
 	<Button
 		android:id="@+id/button10"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="820dp"
-		android:layout_marginTop="6dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="660dp"
+		android:layout_marginTop="106dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="10"
 		android:textColor="#fff"
@@ -127,10 +127,10 @@
 
 	<Button
 		android:id="@+id/button11"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="783dp"
-		android:layout_marginTop="321dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="580dp"
+		android:layout_marginTop="300dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="11"
 		android:textColor="#fff"
@@ -139,10 +139,10 @@
 
 	<Button
 		android:id="@+id/button12"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="900dp"
-		android:layout_marginTop="453dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="540dp"
+		android:layout_marginTop="400dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="12"
 		android:textColor="#fff"
@@ -151,10 +151,10 @@
 
 	<Button
 		android:id="@+id/button13"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="147dp"
-		android:layout_marginTop="440dp"
+		android:layout_marginTop="400dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="13"
 		android:textColor="#fff"
@@ -163,10 +163,10 @@
 
 	<Button
 		android:id="@+id/button14"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="523dp"
-		android:layout_marginTop="462dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="383dp"
+		android:layout_marginTop="402dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="14"
 		android:textColor="#fff"
@@ -175,10 +175,9 @@
 
 	<Button
 		android:id="@+id/button15"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="371dp"
-		android:layout_marginTop="335dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="15"
 		android:textColor="#fff"
@@ -187,10 +186,10 @@
 
 	<Button
 		android:id="@+id/button16"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="156dp"
-		android:layout_marginTop="329dp"
+		android:layout_marginTop="300dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="16"
 		android:textColor="#fff"
@@ -199,9 +198,9 @@
 
 	<Button
 		android:id="@+id/button17"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="393dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="293dp"
 		android:layout_marginTop="140dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="17"
@@ -211,9 +210,9 @@
 
 	<Button
 		android:id="@+id/button18"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="602dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="502dp"
 		android:layout_marginTop="210dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="18"
@@ -223,8 +222,8 @@
 
 	<Button
 		android:id="@+id/button19"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="700dp"
 		android:layout_marginTop="22dp"
 		android:background="@drawable/cerchio_drawable_grande"
@@ -235,8 +234,8 @@
 
 	<Button
 		android:id="@+id/button20"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="699dp"
 		android:layout_marginTop="395dp"
 		android:background="@drawable/cerchio_drawable_grande"
@@ -247,10 +246,10 @@
 
 	<Button
 		android:id="@+id/button21"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="900dp"
-		android:layout_marginTop="340dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="720dp"
+		android:layout_marginTop="290dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="21"
 		android:textColor="#fff"
@@ -259,10 +258,10 @@
 
 	<Button
 		android:id="@+id/button22"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="778dp"
-		android:layout_marginTop="170dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="608dp"
+		android:layout_marginTop="190dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="22"
 		android:textColor="#fff"
@@ -271,9 +270,9 @@
 
 	<Button
 		android:id="@+id/button23"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="923dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="723dp"
 		android:layout_marginTop="171dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="23"
@@ -283,10 +282,10 @@
 
 	<Button
 		android:id="@+id/button24"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
-		android:layout_marginLeft="500dp"
-		android:layout_marginTop="135dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:layout_marginLeft="400dp"
+		android:layout_marginTop="195dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="24"
 		android:textColor="#fff"
@@ -295,8 +294,8 @@
 
 	<Button
 		android:id="@+id/button25"
-		android:layout_width="100dp"
-		android:layout_height="100dp"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
 		android:layout_marginLeft="580dp"
 		android:background="@drawable/cerchio_drawable_grande"
 		android:text="25"
