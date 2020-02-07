@@ -50,13 +50,13 @@
         android:layout_height="100dp"
         android:layout_alignLeft="@+id/button3"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="21dp"
+        android:layout_marginLeft="85dp"
+        android:layout_marginTop="27dp"
         android:background="@drawable/cerchio_drawable_grande"
         android:text="2"
         android:textColor="#fff"
         android:textSize="30sp"
-        android:textStyle="bold" >
-    </Button>
+        android:textStyle="bold"></Button>
 
     <TextView
         android:id="@+id/fine"
@@ -87,13 +87,14 @@
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_below="@+id/button8"
-        android:layout_marginTop="170dp"
+        android:layout_marginLeft="70dp"
+        android:layout_marginTop="82dp"
         android:layout_toRightOf="@+id/button2"
         android:background="@drawable/cerchio_drawable_grande"
         android:text="4"
         android:textColor="#fff"
         android:textSize="30sp"
-        android:textStyle="bold" >
+        android:textStyle="bold">
 
     </Button>
 
@@ -128,27 +129,27 @@
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_alignBottom="@+id/button_start_partA"
-        android:layout_marginLeft="57dp"
+        android:layout_marginLeft="-65dp"
+        android:layout_marginBottom="5dp"
         android:layout_toRightOf="@+id/button1"
         android:background="@drawable/cerchio_drawable_grande"
         android:text="3"
         android:textColor="#fff"
         android:textSize="30sp"
-        android:textStyle="bold" >
-    </Button>
+        android:textStyle="bold"></Button>
 
     <Button
         android:id="@+id/button5"
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_above="@+id/inizio"
-        android:layout_marginRight="21dp"
+        android:layout_marginRight="154dp"
+        android:layout_marginBottom="8dp"
         android:layout_toLeftOf="@+id/button_start_partA"
         android:background="@drawable/cerchio_drawable_grande"
         android:text="5"
         android:textColor="#fff"
         android:textSize="30sp"
-        android:textStyle="bold" >
-    </Button>
+        android:textStyle="bold"></Button>
 
 </RelativeLayout>

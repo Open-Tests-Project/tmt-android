@@ -14,9 +14,21 @@
 	    android:text="@string/inizio_prova_a"
 	    android:textSize="22sp" >
 </Button>
-	<Button android:id="@+id/button7"
-		android:textColor="#fff" android:layout_above="@+id/button3" android:layout_alignParentLeft="true"
-		android:layout_marginBottom="44dp" android:text="4" android:textSize="30sp" android:textStyle="bold" android:layout_height="100dp" android:layout_width="100dp" android:background="@drawable/cerchio_drawable_grande"></Button>
+
+	<Button
+		android:id="@+id/button7"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_above="@+id/button3"
+		android:layout_alignParentLeft="true"
+		android:layout_marginLeft="16dp"
+		android:layout_marginBottom="-29dp"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="4"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
+
 	<TextView android:layout_width="wrap_content"
 		android:layout_height="wrap_content" android:id="@+id/fine"
 		android:text="@string/fine" android:textColor="#fff"
@@ -28,16 +40,16 @@
 		android:textColor="#fff" android:layout_marginBottom="10dp" android:textSize="26sp"></TextView>
 
 	<Button
-	    android:id="@+id/button8"
-	    android:layout_width="100dp"
-	    android:layout_height="100dp"
-	    android:layout_toRightOf="@+id/fine"
-	    android:background="@drawable/cerchio_drawable_grande"
-	    android:text="D"
-	    android:textColor="#fff"
-	    android:textSize="30sp"
-	    android:textStyle="bold" >
-</Button>
+		android:id="@+id/button8"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_marginLeft="89dp"
+		android:layout_toRightOf="@+id/fine"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="D"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
 
 	<Button
 	    android:id="@+id/button2"
@@ -53,9 +65,74 @@
 	    android:textStyle="bold" >
 
 </Button>
-	<Button android:textColor="#fff" android:id="@+id/button5" android:layout_alignBottom="@+id/button4" android:layout_toRightOf="@+id/button8" android:layout_marginBottom="25dp" android:text="3" android:textSize="30sp" android:textStyle="bold" android:layout_height="100dp" android:layout_width="100dp" android:background="@drawable/cerchio_drawable_grande"></Button>
-	<Button android:text="1" android:textStyle="bold" android:textColor="#fff" android:layout_height="100dp" android:textSize="30sp" android:layout_width="100dp" android:id="@+id/button1" android:layout_below="@+id/fine" android:layout_toRightOf="@+id/button5" android:layout_marginLeft="93dp" android:background="@drawable/cerchio_drawable_grande"></Button>
-	<Button android:text="B" android:textStyle="bold" android:textColor="#fff" android:layout_height="100dp" android:textSize="30sp" android:layout_width="100dp" android:id="@+id/button4" android:layout_below="@+id/button1" android:layout_alignLeft="@+id/button_start_partA" android:layout_marginTop="281dp" android:background="@drawable/cerchio_drawable_grande"></Button>
-	<Button android:text="2" android:textStyle="bold" android:textColor="#fff" android:layout_height="100dp" android:textSize="30sp" android:layout_width="100dp" android:id="@+id/button3" android:layout_above="@+id/button6" android:layout_toLeftOf="@+id/button4" android:layout_marginBottom="142dp" android:background="@drawable/cerchio_drawable_grande"></Button>
-	<Button android:text="C" android:textStyle="bold" android:textColor="#fff" android:layout_height="100dp" android:textSize="30sp" android:layout_width="100dp" android:id="@+id/button6" android:layout_above="@+id/button_start_partA" android:layout_alignLeft="@+id/button5" android:layout_marginLeft="46dp" android:layout_marginBottom="91dp" android:background="@drawable/cerchio_drawable_grande"></Button>
+
+	<Button
+		android:id="@+id/button5"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_alignBottom="@+id/button4"
+		android:layout_marginLeft="-69dp"
+		android:layout_marginBottom="47dp"
+		android:layout_toRightOf="@+id/button8"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="3"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
+
+	<Button
+		android:id="@+id/button1"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_below="@+id/fine"
+		android:layout_marginLeft="16dp"
+		android:layout_marginTop="3dp"
+		android:layout_toRightOf="@+id/button5"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="1"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
+
+	<Button
+		android:id="@+id/button4"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_below="@+id/button1"
+		android:layout_alignLeft="@+id/button_start_partA"
+		android:layout_marginLeft="-189dp"
+		android:layout_marginTop="320dp"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="B"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
+
+	<Button
+		android:id="@+id/button3"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_above="@+id/button6"
+		android:layout_marginRight="30dp"
+		android:layout_marginBottom="43dp"
+		android:layout_toLeftOf="@+id/button4"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="2"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
+
+	<Button
+		android:id="@+id/button6"
+		android:layout_width="100dp"
+		android:layout_height="100dp"
+		android:layout_above="@+id/button_start_partA"
+		android:layout_alignLeft="@+id/button5"
+		android:layout_marginLeft="106dp"
+		android:layout_marginBottom="158dp"
+		android:background="@drawable/cerchio_drawable_grande"
+		android:text="C"
+		android:textColor="#fff"
+		android:textSize="30sp"
+		android:textStyle="bold"></Button>
 </RelativeLayout>
