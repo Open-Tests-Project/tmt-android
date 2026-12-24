@@ -91,8 +91,8 @@ What the tests hold the core to:
   length and how crowded it is. The iOS tests use the same file.
 - **The two bundled tests** are read and found sound, and their timed
   sheets have trails inside the band the test asks for.
-- **The shared cases** (`definition-cases.json`): 47 test files, 37 to
-  refuse and 10 to accept. For each one the core has to find exactly the
+- **The shared cases** (`definition-cases.json`): 50 test files, 39 to
+  refuse and 11 to accept. For each one the core has to find exactly the
   listed problems, by code and by place, and no other. The Swift core finds
   the same ones.
 - **The shared touches** (`touch-cases.json`): 42 sheets given by their

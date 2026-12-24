@@ -376,9 +376,12 @@ data class TrailDefinition(
 
         private fun fail(problem: Problem): Nothing = throw TrailFileException(listOf(problem))
 
-        /** A space or a tab: what the iOS core takes away before it asks whether an id or a name is empty. */
+        /**
+         * A tab, a space of any width or a zero-width space: what the iOS core
+         * takes away before it asks whether an id or a name is empty.
+         */
         private fun isSpace(character: Char): Boolean =
-            character == '\t' || Character.getType(character) == Character.SPACE_SEPARATOR.toInt()
+            character == '\t' || character == '\u200B' || Character.getType(character) == Character.SPACE_SEPARATOR.toInt()
 
         /** The same, and the line breaks: for the texts. */
         private fun isSpaceOrLineBreak(character: Char): Boolean =

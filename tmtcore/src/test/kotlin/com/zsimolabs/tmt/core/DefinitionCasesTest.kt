@@ -48,8 +48,8 @@ class DefinitionCasesTest {
 
     @Test
     fun everySharedCaseIsRefusedOrAcceptedAsItSays() {
-        assertEquals(47, cases.size)
-        assertEquals(10, cases.count { problems(it).isEmpty() })
+        assertEquals(50, cases.size)
+        assertEquals(11, cases.count { problems(it).isEmpty() })
         val wrong = cases.mapNotNull { case ->
             val expected = expected(case)
             val found = found(file(case))
