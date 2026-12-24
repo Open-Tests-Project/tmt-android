@@ -112,9 +112,9 @@ own and is wrong on some models: the basis is saved with it
 (`device-type`).
 
 **Sounds and vibration** are off until the settings ask for them. The two
-sounds are the iOS app's, byte for byte: two plain tones that
-`scripts/make_sounds.py` makes, and `scripts/test.sh` stops when the files
-are not what it gives. They play at the volume of music and videos. The
+sounds are the iOS app's, byte for byte: two plain tones, shared files
+from `trail-making/sounds` of the shared repository, where the script that
+makes them is kept. They play at the volume of music and videos. The
 vibration is the one Android gives for something refused, follows the
 device's own setting for touch feedback, and needs no permission.
 
@@ -138,7 +138,7 @@ runs from Android 8). `scripts/test.sh` finds a Java in Android Studio's
 usual place.
 
 ```sh
-scripts/test.sh                 # the shared files, the icon, the sounds, every test, and a debug build
+scripts/test.sh                 # the shared files, the icon, every test, and a debug build
 ./gradlew :app:installDebug     # onto a connected phone or a running emulator
 ```
 
@@ -194,8 +194,8 @@ val table = TrailSessionRecord.sessionsCsv(SessionArchive(folder).loadAll())
 scripts/test.sh
 ```
 
-It checks the shared files, the launcher icon and the two sounds, runs the
-tests of the core and of the app, and builds the debug app. Gradle needs a Java; when none is
+It checks the shared files and the launcher icon, runs the tests of the core
+and of the app, and builds the debug app. Gradle needs a Java; when none is
 set up, the script uses the one inside Android Studio.
 
 `.github/workflows/tests.yml` asks GitHub to run the same script at every
@@ -302,7 +302,8 @@ hand and by a script on an emulator (see "The app").
 ## Shared files
 
 The test files, the vectors, the cases, the examples and the description are
-not written here. They are copies taken from one commit of
+not written here, and neither are the app's tokens file, the picture of its
+icon and its two sounds. They are copies taken from one commit of
 [`open-tests-spec`](https://github.com/Open-Tests-Project/open-tests-spec),
 the repository both platforms take them from, and `shared.json` records the
 commit and the hash of each file.
@@ -319,7 +320,8 @@ A change to one of them is made in the shared repository first.
 The code of the core, of the app and of their tests was written for this
 project, following the iOS app, and is under the MIT licence (`LICENSE`).
 The app's own texts are the iOS app's. Its two sounds are plain tones made
-for the project by `scripts/make_sounds.py`: no recording and no sample.
+for the project by a script in the shared repository: no recording and no
+sample.
 Its icon and its colours come from the shared repository, drawn there for
 the project.
 The two test files say where their content comes from and under which

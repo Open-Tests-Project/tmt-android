@@ -1,6 +1,6 @@
 # Runs scripts/test.sh on GitHub at every push and pull request: the shared
-# files are the recorded ones, the icon and the sounds are what their scripts
-# give, the tests of the core and of the app pass, and the app builds.
+# files are the recorded ones, the icon is what its script gives, the tests
+# of the core and of the app pass, and the app builds.
 name: Tests
 
 on:
