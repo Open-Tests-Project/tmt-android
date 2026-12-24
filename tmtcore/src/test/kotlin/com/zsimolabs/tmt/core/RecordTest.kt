@@ -1,5 +1,6 @@
 package com.zsimolabs.tmt.core
 
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
@@ -198,6 +199,21 @@ class RecordTest {
         }
         assertFailsWith<TrailSessionRecordException.Unreadable> {
             TrailSessionRecord.load(record.replace("\"seedFixed\": true", "\"seedFixed\": 1"))
+        }
+    }
+
+    @Test
+    fun aNumberThatIsNotASeedIsRefused() {
+        val saved = session()
+        val record = Json.parseToJsonElement(saved.toJson())
+        fun read(path: String, seed: Long) =
+            TrailSessionRecord.load(changedAt(record, pointerSteps(path), JsonPrimitive(seed)).toString())
+        for (path in listOf("/settings/seed", "/sheets/0/sheet/seed")) {
+            assertEquals(saved.id, read(path, 0).id)
+            assertEquals(saved.id, read(path, 4_294_967_295).id)
+            for (wrong in listOf(-1L, 4_294_967_296L)) {
+                assertFailsWith<TrailSessionRecordException.Unreadable>("$path $wrong") { read(path, wrong) }
+            }
         }
     }
 

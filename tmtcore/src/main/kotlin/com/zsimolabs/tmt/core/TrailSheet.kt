@@ -39,6 +39,11 @@ data class TrailSheet(
     /** How crowded the trail is (see [SheetGenerator.nearTrail]). */
     val nearTrail: Int,
 ) {
+    init {
+        // Also when a saved sheet is read: a number that is not a seed makes the session unreadable.
+        require(seed in 0..MAXIMUM_SEED) { "a seed is from 0 to $MAXIMUM_SEED" }
+    }
+
     @Serializable
     data class Target(
         val label: String,

@@ -153,7 +153,11 @@ data class TrailSessionRecord(
         val resultShown: Boolean,
         /** Seconds counted down on screen before each sheet appeared; 0 for none. */
         val countdownSeconds: Int,
-    )
+    ) {
+        init {
+            require(seed in 0..TrailSheet.MAXIMUM_SEED) { "a seed is from 0 to ${TrailSheet.MAXIMUM_SEED}" }
+        }
+    }
 
     @Serializable
     data class Sheet(
