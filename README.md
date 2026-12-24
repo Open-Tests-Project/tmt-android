@@ -12,11 +12,12 @@ screens. The core makes the sheets, decides what each touch means, turns a
 session into saved research data and writes the two tables a researcher
 exports.
 
-The earlier app (version 1.4, package `com.zsimo.trailmakingtest`) is on the
-branch `master` of this repository and in its history; nothing of its code
-is on this branch. The licence in this folder covers the code written here
-in 2026. It says nothing about the earlier app, whose About page names
-CC BY-ND 3.0 and which has no licence file.
+The earlier app (version 1.4, package `com.zsimo.trailmakingtest`) is in
+this repository's history, at the commit `0f64a1b`: `git checkout 0f64a1b`
+shows it. Nothing of its code is in the files here now. The licence in this
+folder covers the code written here in 2026. It says nothing about the
+earlier app, whose About page names CC BY-ND 3.0 and which has no licence
+file.
 
 ## What is here
 
@@ -162,12 +163,14 @@ Gradle and is under the Apache License 2.0.
   in its `environment`); the core stores what it is given. The app has to
   give the size of its window in dp when the session starts, and the
   system's font scale to two decimals.
-- **Where the screen's density comes from, on Android.** A saved session
-  says `known-model` or `device-type`, the two ways the iOS app has; Android
-  reports a density itself. This is open, and the shared description has to
-  settle it before an Android app saves a session with millimetres. Two
-  other words written for iOS are settled: a stylus Android reports as one
-  is saved as `pencil`, and the sizes named in points hold dp.
+- **Reading the screen's density from the device.** The app has to give
+  the core how many dp make an inch (the pixels per inch the device
+  reports, divided by its pixels per dp) with the basis `device-type`,
+  which on Android means the device's own figure. That figure is wrong on
+  some models; a way for the researcher to measure the screen once is
+  planned for later. The other words written for iOS are settled as well: a
+  stylus Android reports as one is saved as `pencil`, and the sizes named
+  in points hold dp.
 - **Where the saved sessions are kept**, and sharing what is exported: the
   core keeps them in the folder it is given, and writes nowhere else. The
   app has to give it a folder inside its own storage, keep it out of

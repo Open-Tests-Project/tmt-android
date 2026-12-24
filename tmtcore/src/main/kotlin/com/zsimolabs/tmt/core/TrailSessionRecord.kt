@@ -234,7 +234,11 @@ data class TrailSessionRecord(
             /** Looked up for this device model. */
             @SerialName("known-model") KNOWN_MODEL("known-model"),
 
-            /** The usual density of this kind of device; a new kind of device may differ. */
+            /**
+             * On Android: the density the device itself reports, usually
+             * right and on some models not. On iOS: the usual density of
+             * this kind of device, which a new kind of device may not have.
+             */
             @SerialName("device-type") DEVICE_TYPE("device-type"),
         }
 

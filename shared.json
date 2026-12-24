@@ -1,11 +1,11 @@
 {
   "repository": "open-tests-spec",
-  "commit": "efba30626e1536bd723d2588b9816acd06f6b33b",
+  "commit": "45e77a38927d76adc39ca178af8a343930483fa3",
   "files": [
     {
       "from": "trail-making/spec.md",
       "to": "tmtcore/SPEC.md",
-      "sha256": "a4b47379596899b329b1749821818a663b0e4b198c4da6443e96708771d7291a"
+      "sha256": "221488691b817566ac44dddc8a54e7cd63ed85d528917790420d2cce4d428f2b"
     },
     {
       "from": "trail-making/definitions/trail-making.json",
