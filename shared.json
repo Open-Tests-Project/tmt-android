@@ -1,6 +1,6 @@
 {
   "repository": "open-tests-spec",
-  "commit": "fa01c1dd2a3ebaaabb79ef45b2552c63e643e98d",
+  "commit": "b00f026141c390462a333e8b628afb17ebd80aca",
   "files": [
     {
       "from": "trail-making/spec.md",
@@ -56,6 +56,16 @@
       "from": "scripts/shared_files.py",
       "to": "scripts/shared_files.py",
       "sha256": "15c5caec3f99a47cc3babf404d399125571ca8781d8929364bab8160d0f4a7a1"
+    },
+    {
+      "from": "design/open-tests.tokens.json",
+      "to": "app/src/main/assets/design/open-tests.tokens.json",
+      "sha256": "1700d28306f7c70de69232cb5e6276bfc578d34f946d924168f82b0cacb23ee6"
+    },
+    {
+      "from": "design/icons/trail-making.svg",
+      "to": "design/icons/trail-making.svg",
+      "sha256": "cfbbf79846b2f7cedc35f69647fd29bbf419cd9220c9806d1d218b2f36546acc"
     }
   ]
 }

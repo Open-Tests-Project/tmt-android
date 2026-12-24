@@ -7,10 +7,13 @@ It is the Android side of the
 same shared files, so that a session from one can be set beside a session
 from the other.
 
-**So far there is the core only.** There is no app to install yet: no
-screens. The core makes the sheets, decides what each touch means, turns a
-session into saved research data and writes the two tables a researcher
-exports.
+There are two parts. The core makes the sheets, decides what each touch
+means, turns a session into saved research data and writes what a
+researcher exports. The app is the screens around it: the full test with 25
+circles and a short form with 13 larger ones for a phone, answered by
+drawing a line or by touching each circle, with a finger or a stylus, in
+English and Italian. **The app has run on an emulator only**, not yet on a
+real phone or tablet, and it is not on Google Play.
 
 The earlier app (version 1.4, package `com.zsimo.trailmakingtest`) is in
 this repository's history, at the commit `0f64a1b`: `git checkout 0f64a1b`
@@ -38,6 +41,122 @@ computer, with no device and no emulator.
 
 `tmtcore/SPEC.md` describes the test file, the sheets, what a touch means and
 what is saved. It is the shared description, the same for every platform.
+
+## The app
+
+`app/` is the Android app: Jetpack Compose, with Material's own controls.
+It follows the iOS app screen by screen, and holds no colour and no size of
+the sheet of its own. They come from the project's tokens file,
+`app/src/main/assets/design/open-tests.tokens.json`, a shared file like the
+test files: trail making's green for what can be pressed, and the colours
+and line widths of the sheet. The colours of the wallpaper (Material's
+dynamic colour) are not used, so that two phones look alike.
+
+| File | What it does |
+|---|---|
+| `MainActivity.kt` | Starts the app and holds its screens, one on top of the other |
+| `Tokens.kt`, `Theme.kt` | Read the tokens file and turn it into Material's colours |
+| `Strings.kt` | The app's own texts in English and Italian: those of the iOS app, copied by `scripts/copy_texts.py` and not edited here. A test's texts are in its file |
+| `Models.kt` | Which test is chosen; how a session is answered; research mode, the saved sessions and their export |
+| `SessionModel.kt` | One session from the first instructions to the end: which page is showing, the sheets done, what interrupted them, and the record that is saved |
+| `SheetController.kt` | One sheet on screen without the drawing: which touches count, when the sheet appeared, its time limit, what is shown as a mistake |
+| `SheetSurface.kt` | Draws the sheet and passes on every touch sample with its time |
+| `Device.kt` | Takes the times from the system, plays the sounds and the vibration, and says what a saved session records about the device |
+| `SessionScreen.kt`, `Demo.kt` | Instructions with a small moving example, the countdown, the bar above the sheet, and the way out of a session |
+| `StartScreen.kt`, `InfoScreen.kt`, `ResultScreen.kt` | The first screen, the page about the test, and the times at the end or a thank-you |
+| `SettingsScreen.kt`, `SessionsScreen.kt` | The researcher's screens: settings, saved sessions, one session |
+| `ExportScreen.kt` | The export page: which tests, which days; then the share sheet |
+
+**The two tests.** A phone starts with the short form and a screen of 600 dp
+or more across its shorter side with the full test; the settings choose,
+and the choice is remembered. They are two tests: their times cannot be
+compared, and every saved session says which it was.
+
+**How the times are taken.** Everything is on the clock of
+`System.nanoTime()`, and every saved session says in words which of these
+its device used.
+
+- A sheet appears at the time of the frame in which it was first drawn.
+  From Android 13 that is the time the system expects the frame to reach
+  the screen at (`Choreographer.FrameData`); before, the system does not
+  say, and it is the start of the frame, which reaches the screen one or
+  two frames later.
+- A touch has the time of its event, and so has every sample the system
+  collected between two events while a line is drawn: in nanoseconds from
+  Android 14, in whole milliseconds before.
+
+**Touches.** One touch counts at a time. Once a stylus has touched a sheet,
+only the stylus counts for the rest of the session, because the hand that
+holds it rests on the screen. A stylus Android reports as one is saved as
+`pencil`, the word of the shared format; a mouse as `pointer`; a circle
+activated by a screen reader, when answering by touching, as `assistive`.
+
+**While a session runs** the screen is kept on and at its highest refresh
+rate, and the system's bars are hidden. With the navigation bar hidden,
+Android does not take a stroke that starts at the edge of the screen for
+its "back" gesture: on Android 15, with the bar showing, such a stroke was
+cut short everywhere but in the lowest 200 dp. The price is Android's own
+panel, "Viewing full screen", the first time on a device: it comes up over
+the first instructions, where no clock runs, and is closed once. The
+system's back does nothing on a sheet; a session is left by the cross in
+its bar, after a question. The question, and the app going out of sight,
+do not stop a sheet's clock: both are saved with the sheet as
+interruptions. From the first instructions to the last sheet the screen is
+light on every device. The bar above the sheet keeps its height, and the
+sheet its size, whatever the text size; every other screen follows it.
+
+**The size of the sheet.** A saved session gives the size of the window and
+of the sheet in dp, and the sheet and a circle in millimetres, worked out
+from the pixels per inch the device reports. That figure is the device's
+own and is wrong on some models: the basis is saved with it
+(`device-type`).
+
+**Sounds and vibration** are off until the settings ask for them. The two
+sounds are the iOS app's, byte for byte: two plain tones that
+`scripts/make_sounds.py` makes, and `scripts/test.sh` stops when the files
+are not what it gives. They play at the volume of music and videos. The
+vibration is the one Android gives for something refused, follows the
+device's own setting for touch feedback, and needs no permission.
+
+**What it keeps to itself.** The app asks the system for no permission, so
+it cannot use the network. Saved sessions are in the part of its storage
+that Android leaves out of every backup, and nothing of the app goes to a
+backup or to another device. An export is one zip, written to the app's
+cache and handed to the app the researcher picks, and only that file. The
+export page is the iOS app's, with the same words: which tests, which
+days. A day is a day of the device's calendar.
+
+**The icon** is the project's picture of it, `design/icons/trail-making.svg`,
+a shared file. `scripts/make_launcher_icon.py` lays it out for Android's
+shapes and writes the three drawings in `app/src/main/res/drawable`;
+`scripts/test.sh` stops when the drawings are not what the picture gives,
+and a test holds their colours to the tokens file.
+
+**Building it** needs the Android SDK with the platform the app compiles
+against (37.2 today; the app is built for Android 16, `targetSdk` 36, and
+runs from Android 8). `scripts/test.sh` finds a Java in Android Studio's
+usual place.
+
+```sh
+scripts/test.sh                 # the shared files, the icon, the sounds, every test, and a debug build
+./gradlew :app:installDebug     # onto a connected phone or a running emulator
+```
+
+A debug build is `com.zsimolabs.tmt.debug`. The id written for the app
+itself, `com.zsimolabs.tmt`, is the iOS app's and is **not settled for
+Google Play**: whether the record of the earlier app
+(`com.zsimo.trailmakingtest`) can be updated, and with which key, is still
+to be found out. Nothing has been uploaded. The version is 1.0.0, code 1.
+
+**Tried so far** on an emulator with Android 15, a phone's screen: whole
+sessions by drawing and by touching, in English and Italian, light and
+dark; a wrong circle either way; the question about stopping answered both
+ways; a stopped session; a sheet left alone for its five minutes, which
+ended at 300 seconds with "Time is up", with the ten seconds the app was
+out of sight saved as an interruption; the saved sessions and one session;
+an export, which the shared repository's `scripts/check_zip.py` accepts. Not tried: a
+real phone, a tablet, a stylus, a screen reader, the sounds and the
+vibration.
 
 ```kotlin
 val definition = TrailDefinition.bundled("trail-making")
@@ -75,13 +194,15 @@ val table = TrailSessionRecord.sessionsCsv(SessionArchive(folder).loadAll())
 scripts/test.sh
 ```
 
-It checks the shared files and then runs `./gradlew test`. Gradle needs a
-Java; when none is set up, the script uses the one inside Android Studio.
+It checks the shared files, the launcher icon and the two sounds, runs the
+tests of the core and of the app, and builds the debug app. Gradle needs a Java; when none is
+set up, the script uses the one inside Android Studio.
 
 `.github/workflows/tests.yml` asks GitHub to run the same script at every
 push to the main branch and at every pull request, with the shared
 repository fetched next to this one, so that the copies are compared with
-the commit `shared.json` records.
+the commit `shared.json` records. It keeps the debug build for 14 days, to
+put on a phone by hand.
 
 What the tests hold the core to:
 
@@ -154,6 +275,30 @@ shared touches running. They notice 65. The other six change nothing that
 can be seen: a guard that cannot be met, circles that would have to
 overlap. Ten of the 65 were noticed only after a case was written for each.
 
+What the tests hold the app to (44 tests, on a computer, with a clock, frames
+and settings the tests move by hand):
+
+- **The models**: which test a phone and a larger screen start with; that
+  the settings are remembered; that nothing is saved outside research mode;
+  the study's sheet number; the export as one zip in a folder emptied of
+  earlier ones; the days of the export page as days of the device's
+  calendar.
+- **A session**: its steps; what the instructions say before each sheet;
+  the record it saves, with the sizes in millimetres only when the device
+  gives a density; that a stopped session keeps the sheet being worked on,
+  without the question that stopped it; that the app going out of sight is
+  saved with the sheet.
+- **A sheet on screen**: one touch at a time, and the stylus taking over
+  from the hand; the onset at the time of the first frame; the time limit;
+  a wrong circle shown for 0.7 seconds when touching and until the line is
+  back when drawing; every sample of a line; a touch the system takes away;
+  a sheet that has gone.
+- **The drawing**: where the sheet is on a surface, the moving example, the
+  names the app reads from the tokens file, the icon's colours.
+
+The screens themselves have no tests of their own yet: they were driven by
+hand and by a script on an emulator (see "The app").
+
 ## Shared files
 
 The test files, the vectors, the cases, the examples and the description are
@@ -171,8 +316,12 @@ A change to one of them is made in the shared repository first.
 
 ## Where the content comes from
 
-The code of the core and its tests was written for this project, following
-the Swift core of the iOS app, and is under the MIT licence (`LICENSE`).
+The code of the core, of the app and of their tests was written for this
+project, following the iOS app, and is under the MIT licence (`LICENSE`).
+The app's own texts are the iOS app's. Its two sounds are plain tones made
+for the project by `scripts/make_sounds.py`: no recording and no sample.
+Its icon and its colours come from the shared repository, drawn there for
+the project.
 The two test files say where their content comes from and under which
 licence their texts are (`sources` and `license` in each file): the method
 is that of the trail-making test as the research literature describes it;
@@ -182,28 +331,19 @@ Gradle and is under the Apache License 2.0.
 
 ## Not here yet
 
-- **The app**: screens, drawing the sheet, timing on a real display, sounds
-  and vibration, the languages of the device.
-- **Reading the size of the window and of the text from the device.** A
-  saved session can hold both (`windowWidth`, `windowHeight`, `textScale`
-  in its `environment`); the core stores what it is given. The app has to
-  give the size of its window in dp when the session starts, and the
-  system's font scale to two decimals.
-- **Reading the screen's density from the device.** The app has to give
-  the core how many dp make an inch (the pixels per inch the device
-  reports, divided by its pixels per dp) with the basis `device-type`,
-  which on Android means the device's own figure. That figure is wrong on
-  some models; a way for the researcher to measure the screen once is
-  planned for later. The other words written for iOS are settled as well: a
-  stylus Android reports as one is saved as `pencil`, and the sizes named
-  in points hold dp.
-- **Where the saved sessions are kept**, and sharing what is exported: the
-  core keeps them in the folder it is given, and writes nowhere else. The
-  app has to give it a folder inside its own storage, keep it out of
-  Android's backup, and hand the zip of `SessionExport` to the system's
-  share sheet: turn the days a researcher picks into the two instants of a
-  selection, in the device's time zone, write the zip to its cache, and
-  share it through a `FileProvider`. The core sends nothing.
+- **A real device.** The app has run on an emulator only. Drawing with a
+  finger and with a stylus, the timing on a real display, the sounds, the
+  vibration and a screen reader are still to be tried on a phone and on a
+  tablet.
+- **Google Play.** The id of the app is not settled (see "The app"), and
+  there is no page for the store.
+- **Measuring the screen.** The millimetres of a saved session come from
+  the pixels per inch the device reports, which is wrong on some models. A
+  way for the researcher to measure the screen once is planned for later.
+- **Leaving a sheet by the notification shade.** The app notes that it is
+  out of sight when Android pauses it. Pulling the notification shade over
+  a sheet does not pause it, so that is not saved as an interruption; with
+  the system's bars hidden it takes two swipes.
 - **The words for each problem in Italian**: the sentences are in English
   only, as on iOS.
 - **Shared cases of touches.** What a tap or a line means is held to the

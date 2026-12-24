@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The band, the white line and the field of the trail making icon: the colours of project.trail-making.icon in the tokens file.
+     Made by scripts/make_launcher_icon.py from design/icons/trail-making.svg: change it there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#1a3c12" android:pathData="M0,0h108v36.07h-108z" />
+    <path android:fillColor="#ffffff" android:pathData="M0,36.07h108v1.41h-108z" />
+    <path android:fillColor="#1c2454" android:pathData="M0,37.48h108v70.52h-108z" />
+</vector>
