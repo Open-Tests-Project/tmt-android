@@ -90,6 +90,14 @@ What the tests hold the core to:
   refuse and 10 to accept. For each one the core has to find exactly the
   listed problems, by code and by place, and no other. The Swift core finds
   the same ones.
+- **The shared touches** (`touch-cases.json`): 42 sheets given by their
+  circles, with scripted touches, 334 events in all. To every touch the
+  core has to answer what the case says (a circle reached, a mistake, a
+  stroke that cannot go on, the time run out), say whether the line has to
+  go back, and in the end save for the sheet exactly what the case saves:
+  every time and every length to the last digit. What the cases expect was
+  worked out by a second implementation of the touch rules, in Python, in
+  the shared repository. The Swift core gives the same.
 - **The shared saved sessions** (`export/sessions.json`): four sessions and
   the two tables they must give, `sessions.csv` and `targets.csv`. The core
   has to write both byte for byte. The sessions were made on iOS by
@@ -127,6 +135,11 @@ first circle, a time limit under one second, a format that is not text,
 and a band for the trail's length that the first sheet meets and the
 second does not. Each has a test or a shared case now, and each of the four
 faults makes it fail.
+
+Later 71 faults were put into the touch rules alone, with nothing but the
+shared touches running. They notice 65. The other six change nothing that
+can be seen: a guard that cannot be met, circles that would have to
+overlap. Ten of the 65 were noticed only after a case was written for each.
 
 ## Shared files
 
