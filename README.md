@@ -162,15 +162,12 @@ Gradle and is under the Apache License 2.0.
   in its `environment`); the core stores what it is given. The app has to
   give the size of its window in dp when the session starts, and the
   system's font scale to two decimals.
-- **Three words of the saved session that were written for iOS.** They are
-  open, and the shared description has to settle them before an Android app
-  saves a session:
-  - what touched the screen is `finger`, `pencil`, `pointer` or `assistive`,
-    and `pencil` is described as Apple Pencil; an Android tablet has a
-    stylus of its own;
-  - where the screen's density comes from is `known-model` or
-    `device-type`; Android reports a density itself;
-  - sizes on the screen are saved in points; Android measures in dp.
+- **Where the screen's density comes from, on Android.** A saved session
+  says `known-model` or `device-type`, the two ways the iOS app has; Android
+  reports a density itself. This is open, and the shared description has to
+  settle it before an Android app saves a session with millimetres. Two
+  other words written for iOS are settled: a stylus Android reports as one
+  is saved as `pencil`, and the sizes named in points hold dp.
 - **Where the saved sessions are kept**, and sharing what is exported: the
   core keeps them in the folder it is given, and writes nowhere else. The
   app has to give it a folder inside its own storage, keep it out of

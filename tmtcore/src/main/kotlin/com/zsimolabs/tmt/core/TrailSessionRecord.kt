@@ -211,15 +211,17 @@ data class TrailSessionRecord(
     }
 
     /**
-     * The size of the sheet on the screen and of one circle: in points, and
-     * in millimetres when the screen's density is known.
+     * The size of the sheet on the screen and of one circle, and in
+     * millimetres when the screen's density is known. The fields named in
+     * points hold dp on Android and points on iOS: the names are the same
+     * on both, by the shared description.
      */
     @Serializable
     data class Display(
         val sheetWidthPoints: Double,
         val sheetHeightPoints: Double,
         val circleDiameterPoints: Double,
-        /** Points per inch of the screen as it was set up. */
+        /** How many dp (points on iOS) make an inch on the screen as it was set up. */
         val pointsPerInch: Double? = null,
         val densityBasis: DensityBasis? = null,
         val sheetWidthMm: Double? = null,

@@ -22,7 +22,7 @@ enum class TrailTool(val id: String) {
     /** A finger, or a stylus without electronics: the screen cannot tell them apart. */
     @SerialName("finger") FINGER("finger"),
 
-    /** In the shared description: Apple Pencil. */
+    /** A stylus the screen can tell from a finger: what Android reports as a stylus, Apple Pencil on iOS. */
     @SerialName("pencil") PENCIL("pencil"),
 
     /** The pointer of a mouse or trackpad. */
