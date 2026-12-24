@@ -1,11 +1,11 @@
 {
   "repository": "open-tests-spec",
-  "commit": "149ebc395d4c5953f1d9756d612df7ce6931c01c",
+  "commit": "fa01c1dd2a3ebaaabb79ef45b2552c63e643e98d",
   "files": [
     {
       "from": "trail-making/spec.md",
       "to": "tmtcore/SPEC.md",
-      "sha256": "23af06becefe41942d5d87a2cbbc899d8c79345f6c5a05b4713488b90cde2ad4"
+      "sha256": "0ed2fbdd7d7b5197ddae8d350eeec6bdea944641804f5aeb7af85f678919ff81"
     },
     {
       "from": "trail-making/definitions/trail-making.json",
@@ -46,6 +46,11 @@
       "from": "trail-making/export/targets.csv",
       "to": "tmtcore/src/test/resources/export/targets.csv",
       "sha256": "3ff68101540b3f91d0f1c252919c4a096778c68dc0f3d0ed08a8f96a4b1b42bf"
+    },
+    {
+      "from": "trail-making/export/selection-cases.json",
+      "to": "tmtcore/src/test/resources/export/selection-cases.json",
+      "sha256": "b16cbb2df2596b92da7a662c03e97e6908de220fc1d9853fc5a81d826137e1bb"
     },
     {
       "from": "scripts/shared_files.py",

@@ -33,6 +33,7 @@ computer, with no device and no emulator.
 | `TrailRun.kt` | One sheet being worked on: takes the taps or the drawn line with their times, and decides what is reached, what is a mistake, when the time is up |
 | `TrailSessionRecord.kt` | A session as research data (`open-tests/trail-session`, version 1): the JSON file, the sessions table and the targets table |
 | `SessionArchive.kt` | Keeps saved sessions in a folder, one file each, and reads them back newest first |
+| `SessionExport.kt` | What a researcher takes away: which saved sessions a selection holds, and the one zip of their tables, with a first file that says what the export is. The zip is written here byte by byte |
 | `Kit.kt`, `Strict.kt`, `Folder.kt` | The random generator, time stamps, how a number is written in a table, reading a value only as the kind it is, writing a file whole |
 
 `tmtcore/SPEC.md` describes the test file, the sheets, what a touch means and
@@ -116,6 +117,13 @@ What the tests hold the core to:
   ```
 
   writes the sessions and their tables as this core makes them to a folder.
+- **The shared selections** (`export/selection-cases.json`): 12 selections
+  of those four sessions, by test and by the instants a session started
+  between, each with the sessions it holds. The export itself is one zip;
+  `SessionExportTest` reads it back with Java's own reader, and the zip it
+  writes with `TMT_WRITE_EXAMPLES` set is the example in the shared
+  repository, where a check written in Python reads it and holds its
+  tables to the reference.
 - **How a number is written in a table.** The shared description rounds
   from the shortest decimal text of a number and half to the even digit
   (620.45 is `620.4`, 620.55 is `620.6`); Java's `String.format` and C each
@@ -192,7 +200,10 @@ Gradle and is under the Apache License 2.0.
 - **Where the saved sessions are kept**, and sharing what is exported: the
   core keeps them in the folder it is given, and writes nowhere else. The
   app has to give it a folder inside its own storage, keep it out of
-  Android's backup, and hand the exported files over.
+  Android's backup, and hand the zip of `SessionExport` to the system's
+  share sheet: turn the days a researcher picks into the two instants of a
+  selection, in the device's time zone, write the zip to its cache, and
+  share it through a `FileProvider`. The core sends nothing.
 - **The words for each problem in Italian**: the sentences are in English
   only, as on iOS.
 - **Shared cases of touches.** What a tap or a line means is held to the
