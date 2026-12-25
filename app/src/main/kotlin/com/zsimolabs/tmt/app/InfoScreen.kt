@@ -73,6 +73,7 @@ fun InfoScreen(strings: Strings, onBack: () -> Unit) {
                 LinkLine(strings.licence, "licence") { showsLicence = true }
                 // Someone who reports a problem can say which app it was,
                 // without opening a saved session to find out.
+                ProjectLine(strings, Modifier.padding(top = 8.dp))
                 Text(
                     "${strings.appVersion} ${Device.app.version} (${Device.app.build})", Modifier.testTag("appVersion"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,

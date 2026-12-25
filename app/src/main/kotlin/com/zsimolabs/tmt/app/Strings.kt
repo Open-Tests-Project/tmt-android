@@ -10,10 +10,11 @@ import kotlin.math.roundToLong
  * of language drives both.
  *
  * The sentences are those of the iOS app (`AppStrings.swift` of tmt-ios at
- * a422be1), copied by scripts/copy_texts.py: one that changes there is copied
+ * c87cd9d), copied by scripts/copy_texts.py: one that changes there is copied
  * again, not rewritten here. Android's own: the word for a stylus and for
- * a tablet, where iOS names Apple's, and the three texts at the end, which
- * iOS has as signs or as the system's words.
+ * a tablet, where iOS names Apple's; three texts at the end, which iOS has
+ * as signs or as the system's words; and the line that says the app is
+ * part of the project, which every app of the project has in these words.
  */
 class Strings(
     val start: String,
@@ -121,6 +122,7 @@ class Strings(
     val back: String,
     val delete: String,
     val deleteQuestion: String,
+    val partOfProject: String,
 ) {
     /** Seconds with one decimal, in the language's own notation: "25.3 s". */
     fun seconds(ms: Double, language: String): String {
@@ -265,6 +267,7 @@ class Strings(
             back = "Back",
             delete = "Delete",
             deleteQuestion = "Delete this session?",
+            partOfProject = "Part of the Open Tests Project",
         )
 
         val italian = Strings(
@@ -382,6 +385,7 @@ class Strings(
             back = "Indietro",
             delete = "Elimina",
             deleteQuestion = "Eliminare questa sessione?",
+            partOfProject = "Parte dell'Open Tests Project",
         )
     }
 }

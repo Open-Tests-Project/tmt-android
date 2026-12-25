@@ -64,6 +64,7 @@ dynamic colour) are not used, so that two phones look alike.
 | `Device.kt` | Takes the times from the system, plays the sounds and the vibration, and says what a saved session records about the device |
 | `SessionScreen.kt`, `Demo.kt` | Instructions with a small moving example, the countdown, the bar above the sheet, and the way out of a session |
 | `StartScreen.kt`, `InfoScreen.kt`, `ResultScreen.kt` | The first screen, the page about the test, and the times at the end or a thank-you |
+| `ProjectLine.kt` | The line "Part of the Open Tests Project" with the project's small picture, at the end of the page about the test and nowhere else: the same words in the same place in every app of the project |
 | `SettingsScreen.kt`, `SessionsScreen.kt` | The researcher's screens: settings, saved sessions, one session |
 | `ExportScreen.kt` | The export page: which tests, which days; then the share sheet |
 
@@ -275,7 +276,7 @@ shared touches running. They notice 65. The other six change nothing that
 can be seen: a guard that cannot be met, circles that would have to
 overlap. Ten of the 65 were noticed only after a case was written for each.
 
-What the tests hold the app to (44 tests, on a computer, with a clock, frames
+What the tests hold the app to (45 tests, on a computer, with a clock, frames
 and settings the tests move by hand):
 
 - **The models**: which test a phone and a larger screen start with; that
@@ -294,7 +295,8 @@ and settings the tests move by hand):
   back when drawing; every sample of a line; a touch the system takes away;
   a sheet that has gone.
 - **The drawing**: where the sheet is on a surface, the moving example, the
-  names the app reads from the tokens file, the icon's colours.
+  names the app reads from the tokens file, the icon's colours, the three
+  colours of the project's picture beside its line.
 
 The screens themselves have no tests of their own yet: they were driven by
 hand and by a script on an emulator (see "The app").
