@@ -64,7 +64,8 @@ dynamic colour) are not used, so that two phones look alike.
 | `Device.kt` | Takes the times from the system, plays the sounds and the vibration, and says what a saved session records about the device |
 | `SessionScreen.kt`, `Demo.kt` | Instructions with a small moving example, the countdown, the bar above the sheet, and the way out of a session |
 | `StartScreen.kt`, `InfoScreen.kt`, `ResultScreen.kt` | The first screen, the page about the test, and the times at the end or a thank-you |
-| `ProjectLine.kt` | The line "Part of the Open Tests Project" with the project's small picture, at the end of the page about the test and nowhere else: the same words in the same place in every app of the project |
+| `Markdown.kt` | The links inside the app's own sentences: `[words](address)` |
+| `ProjectLine.kt` | The line "Part of the Open Tests Project" with the project's small picture and a link to the project, at the end of the page about the test and nowhere else: the same words in the same place in every app of the project |
 | `SettingsScreen.kt`, `SessionsScreen.kt` | The researcher's screens: settings, saved sessions, one session |
 | `ExportScreen.kt` | The export page: which tests, which days; then the share sheet |
 
@@ -126,6 +127,14 @@ backup or to another device. An export is one zip, written to the app's
 cache and handed to the app the researcher picks, and only that file. The
 export page is the iOS app's, with the same words: which tests, which
 days. A day is a day of the device's calendar.
+
+**The end of the about page** is the same in every app of the project, in
+this order: where the source code is, where to report a problem or offer a
+change (an issue or a pull request on GitHub), an address to write to for
+someone who does not use GitHub, the line "Part of the Open Tests Project"
+with a link to the project, and the app's version. The app opens none of
+these itself: a link asks the system for a browser, and the address for the
+device's own mail app, which writes and sends the message.
 
 **The icon** is the project's picture of it, `design/icons/trail-making.svg`,
 a shared file. `scripts/make_launcher_icon.py` lays it out for Android's
@@ -276,7 +285,7 @@ shared touches running. They notice 65. The other six change nothing that
 can be seen: a guard that cannot be met, circles that would have to
 overlap. Ten of the 65 were noticed only after a case was written for each.
 
-What the tests hold the app to (45 tests, on a computer, with a clock, frames
+What the tests hold the app to (47 tests, on a computer, with a clock, frames
 and settings the tests move by hand):
 
 - **The models**: which test a phone and a larger screen start with; that
@@ -297,6 +306,8 @@ and settings the tests move by hand):
 - **The drawing**: where the sheet is on a surface, the moving example, the
   names the app reads from the tokens file, the icon's colours, the three
   colours of the project's picture beside its line.
+- **The end of the about page**: its four links, in English and Italian,
+  and that the address to write to is shown as it is.
 
 The screens themselves have no tests of their own yet: they were driven by
 hand and by a script on an emulator (see "The app").
