@@ -68,7 +68,7 @@ fun InfoScreen(strings: Strings, onBack: () -> Unit) {
                 Text(annotated(strings.openSource, link))
                 Text(annotated(strings.reportProblem, link))
                 Text(annotated(strings.contact, link))
-                ProjectLine(strings, Modifier.padding(top = 8.dp))
+                ProjectLine(strings)
                 Text(
                     "${strings.appVersion} ${Device.app.version} (${Device.app.build})", Modifier.testTag("appVersion"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,

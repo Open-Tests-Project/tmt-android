@@ -10,13 +10,11 @@ import kotlin.math.roundToLong
  * of language drives both.
  *
  * The sentences are those of the iOS app (`AppStrings.swift` of tmt-ios at
- * c87cd9d), copied by scripts/copy_texts.py: one that changes there is copied
+ * adefdc4), copied by scripts/copy_texts.py: one that changes there is copied
  * again, not rewritten here. Android's own: the word for a stylus and for
- * a tablet, where iOS names Apple's; three texts at the end, which iOS has
- * as signs or as the system's words; and the end of the about page (where
- * the source is, where to report a problem, an address to write to, and
- * the line that says the app is part of the project), which every app of
- * the project has in these words.
+ * a tablet, where iOS names Apple's; this repository's address in place of
+ * the iOS app's; and three texts at the end, which iOS has as signs or as
+ * the system's words.
  */
 class Strings(
     val start: String,
@@ -52,7 +50,9 @@ class Strings(
     val howItWorksTitle: String,
     val howItWorks: List<String>,
     val openSource: String,
-    val sourceCode: String,
+    val reportProblem: String,
+    val contact: String,
+    val partOfProject: String,
     val licence: String,
     val participantCode: String,
     val participantCodePrompt: String,
@@ -124,9 +124,6 @@ class Strings(
     val back: String,
     val delete: String,
     val deleteQuestion: String,
-    val reportProblem: String,
-    val contact: String,
-    val partOfProject: String,
 ) {
     /** Seconds with one decimal, in the language's own notation: "25.3 s". */
     fun seconds(ms: Double, language: String): String {
@@ -200,7 +197,9 @@ class Strings(
                 "A phone gives a short form with 13 larger circles; a tablet the test with 25. They are two tests: a time on one says nothing about the other.",
             ),
             openSource = "This app is free and open-source software, released under the MIT License. Source code: [github.com/Open-Tests-Project/tmt-android](https://github.com/Open-Tests-Project/tmt-android).",
-            sourceCode = "Source code on GitHub",
+            reportProblem = "To report a bug or suggest an improvement, [open an issue](https://github.com/Open-Tests-Project/tmt-android/issues) or [a pull request](https://github.com/Open-Tests-Project/tmt-android/pulls) on GitHub.",
+            contact = "If you do not use GitHub, write to [zsimolabs@gmail.com](mailto:zsimolabs@gmail.com).",
+            partOfProject = "Part of the [Open Tests Project](https://github.com/Open-Tests-Project)",
             licence = "Licence",
             participantCode = "Participant code",
             participantCodePrompt = "Code",
@@ -271,9 +270,6 @@ class Strings(
             back = "Back",
             delete = "Delete",
             deleteQuestion = "Delete this session?",
-            reportProblem = "To report a bug or suggest an improvement, [open an issue](https://github.com/Open-Tests-Project/tmt-android/issues) or [a pull request](https://github.com/Open-Tests-Project/tmt-android/pulls) on GitHub.",
-            contact = "If you do not use GitHub, write to [zsimolabs@gmail.com](mailto:zsimolabs@gmail.com).",
-            partOfProject = "Part of the [Open Tests Project](https://github.com/Open-Tests-Project)",
         )
 
         val italian = Strings(
@@ -320,7 +316,9 @@ class Strings(
                 "Un telefono propone una forma breve con 13 cerchi più grandi; un tablet il test con 25. Sono due test diversi: un tempo ottenuto con l'uno non dice nulla sull'altro.",
             ),
             openSource = "Questa app è software libero e open source, rilasciato con licenza MIT. Codice sorgente: [github.com/Open-Tests-Project/tmt-android](https://github.com/Open-Tests-Project/tmt-android).",
-            sourceCode = "Codice sorgente su GitHub",
+            reportProblem = "Per segnalare un problema o suggerire un miglioramento, [apri una segnalazione](https://github.com/Open-Tests-Project/tmt-android/issues) o [una pull request](https://github.com/Open-Tests-Project/tmt-android/pulls) su GitHub.",
+            contact = "Se non usi GitHub, scrivi a [zsimolabs@gmail.com](mailto:zsimolabs@gmail.com).",
+            partOfProject = "Parte dell'[Open Tests Project](https://github.com/Open-Tests-Project)",
             licence = "Licenza",
             participantCode = "Codice del partecipante",
             participantCodePrompt = "Codice",
@@ -391,9 +389,6 @@ class Strings(
             back = "Indietro",
             delete = "Elimina",
             deleteQuestion = "Eliminare questa sessione?",
-            reportProblem = "Per segnalare un problema o suggerire un miglioramento, [apri una segnalazione](https://github.com/Open-Tests-Project/tmt-android/issues) o [una pull request](https://github.com/Open-Tests-Project/tmt-android/pulls) su GitHub.",
-            contact = "Se non usi GitHub, scrivi a [zsimolabs@gmail.com](mailto:zsimolabs@gmail.com).",
-            partOfProject = "Parte dell'[Open Tests Project](https://github.com/Open-Tests-Project)",
         )
     }
 }

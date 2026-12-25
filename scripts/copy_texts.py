@@ -10,11 +10,9 @@ Kotlin, from COMMIT of that repository (default: origin/main). A sentence
 that changes is changed there and copied again, never edited in Strings.kt.
 
 Android's own, kept in this script: the word for a stylus and for a tablet,
-where iOS names Apple's; three texts that iOS has as signs or as the
-system's words; and the end of the about page (where the source is, where
-to report a problem, an address to write to, the line that says the app
-is part of the project), until the iOS app has them. The script stops when a copied sentence still names
-something of Apple's.
+where iOS names Apple's; and three texts that iOS has as signs or as the
+system's words. An address of tmt-ios on GitHub becomes tmt-android's. The
+script stops when a copied sentence still names something of Apple's.
 
 The texts of a test (instructions, part titles) are not here: they are in
 the test files, which are shared files.
@@ -68,10 +66,7 @@ en=values(block('english')); it=values(block('italian'))
 names=[n for n,_ in fields]
 assert list(en)==names and list(it)==names,(set(names)^set(en),set(names)^set(it))
 # Android's own words where the iOS ones name an Apple thing.
-ANDROID={'pencil':('Stylus','Pennino'),
-  # The end of the about page is written as the IAT's, in every app of the project.
-  'openSource':('This app is free and open-source software, released under the MIT License. Source code: [github.com/Open-Tests-Project/tmt-android](https://github.com/Open-Tests-Project/tmt-android).',
-    'Questa app è software libero e open source, rilasciato con licenza MIT. Codice sorgente: [github.com/Open-Tests-Project/tmt-android](https://github.com/Open-Tests-Project/tmt-android).')}
+ANDROID={'pencil':('Stylus','Pennino')}
 for n,(e,i) in ANDROID.items(): en[n]=e; it[n]=i
 SAID={' an iPad ':' a tablet ',' un iPad ':' un tablet '}
 for d in (en,it):
@@ -105,20 +100,15 @@ import kotlin.math.roundToLong
  * The sentences are those of the iOS app (`AppStrings.swift` of tmt-ios at
  * {commit}), copied by scripts/copy_texts.py: one that changes there is copied
  * again, not rewritten here. Android's own: the word for a stylus and for
- * a tablet, where iOS names Apple's; three texts at the end, which iOS has
- * as signs or as the system's words; and the end of the about page (where
- * the source is, where to report a problem, an address to write to, and
- * the line that says the app is part of the project), which every app of
- * the project has in these words.
+ * a tablet, where iOS names Apple's; this repository's address in place of
+ * the iOS app's; and three texts at the end, which iOS has as signs or as
+ * the system's words.
  */
 class Strings(
 '''+''.join(f'    val {n}: {"List<String>" if t!="String" else "String"},\n' for n,t in fields)+f'''    // Android's own.
     val back: String,
     val delete: String,
     val deleteQuestion: String,
-    val reportProblem: String,
-    val contact: String,
-    val partOfProject: String,
 ) {{
     /** Seconds with one decimal, in the language's own notation: "25.3 s". */
     fun seconds(ms: Double, language: String): String {{
@@ -153,9 +143,6 @@ class Strings(
             back = "Back",
             delete = "Delete",
             deleteQuestion = "Delete this session?",
-            reportProblem = "To report a bug or suggest an improvement, [open an issue](https://github.com/Open-Tests-Project/tmt-android/issues) or [a pull request](https://github.com/Open-Tests-Project/tmt-android/pulls) on GitHub.",
-            contact = "If you do not use GitHub, write to [zsimolabs@gmail.com](mailto:zsimolabs@gmail.com).",
-            partOfProject = "Part of the [Open Tests Project](https://github.com/Open-Tests-Project)",
         )
 
         val italian = Strings(
@@ -163,9 +150,6 @@ class Strings(
             back = "Indietro",
             delete = "Elimina",
             deleteQuestion = "Eliminare questa sessione?",
-            reportProblem = "Per segnalare un problema o suggerire un miglioramento, [apri una segnalazione](https://github.com/Open-Tests-Project/tmt-android/issues) o [una pull request](https://github.com/Open-Tests-Project/tmt-android/pulls) su GitHub.",
-            contact = "Se non usi GitHub, scrivi a [zsimolabs@gmail.com](mailto:zsimolabs@gmail.com).",
-            partOfProject = "Parte dell'[Open Tests Project](https://github.com/Open-Tests-Project)",
         )
     }}
 }}
