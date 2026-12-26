@@ -14,15 +14,15 @@ android {
     }
 
     defaultConfig {
-        // The id the iOS app has. Not settled for Google Play: whether the
-        // record of the earlier app (com.zsimo.trailmakingtest) can be
-        // updated is the owner's to find out, before any upload.
-        applicationId = "com.zsimolabs.tmt"
+        // The id of the earlier app on Google Play, which this one updates:
+        // it cannot change. The iOS app's is com.zsimolabs.tmt.
+        applicationId = "com.zsimo.trailmakingtest"
         minSdk = 26
         // Google Play takes nothing built for less than Android 16.
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        // The last version of the earlier app is 1.4, code 11.
+        versionCode = 12
+        versionName = "2.0.0"
     }
 
     buildTypes {
@@ -31,8 +31,13 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
+        // Google Play asks for optimised code from February 2027: what is not
+        // used is left out and names are shortened (R8). The libraries bring
+        // their own rules; the app needs none.
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
 
