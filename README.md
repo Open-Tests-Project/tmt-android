@@ -1,5 +1,7 @@
 # Trail making for Android
 
+[![Tests](https://github.com/Open-Tests-Project/tmt-android/actions/workflows/tests.yml/badge.svg)](https://github.com/Open-Tests-Project/tmt-android/actions/workflows/tests.yml)
+
 A trail-making test for Android, written again in Kotlin: circles to connect
 in order, first numbers (part A), then numbers and letters in turn (part B).
 It is the Android side of the
