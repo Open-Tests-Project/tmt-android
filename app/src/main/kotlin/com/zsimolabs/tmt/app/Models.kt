@@ -61,6 +61,19 @@ class AppModel(
     }
 }
 
+/** Where an export is written to be shared, in the app's cache. */
+fun exportsFolder(context: android.content.Context) = File(context.cacheDir, "exports")
+
+/**
+ * Removes the exports written to share. An export holds saved sessions, so
+ * it goes when the app starts and before the next one is written. It is left
+ * alone when sessions are deleted in the app: the app it was shared with may
+ * still be reading it, and a researcher deletes right after an export.
+ */
+fun emptyExports(folder: File) {
+    folder.listFiles()?.forEach { it.delete() }
+}
+
 /**
  * How a session is answered, for every session, and research mode: the
  * settings a researcher chooses and the sessions saved on this device. With
@@ -204,7 +217,7 @@ class ResearchModel(private val preferences: SharedPreferences, directory: File)
         now: ZonedDateTime = ZonedDateTime.now(),
     ): File? {
         val export = SessionExport.of(sessions, selection, app, now) ?: return null
-        folder.listFiles()?.forEach { it.delete() }
+        emptyExports(folder)
         if (!folder.isDirectory && !folder.mkdirs()) throw IOException("no folder for the export")
         return File(folder, export.name).also { it.writeBytes(export.zip) }
     }

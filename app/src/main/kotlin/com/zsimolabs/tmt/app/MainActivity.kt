@@ -33,6 +33,9 @@ class MainActivity : ComponentActivity() {
         // The saved sessions are in the part of the app's own storage that
         // Android leaves out of every backup.
         val research = ResearchModel(preferences, File(noBackupFilesDir, "Sessions"))
+        // The last export does not outlive the app's last run. Not when the
+        // screen is only built again, as after turning the device.
+        if (savedInstanceState == null) emptyExports(exportsFolder(this))
         setContent { TmtTheme(tokens) { App(model, research) } }
     }
 }

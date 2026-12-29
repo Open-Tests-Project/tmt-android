@@ -196,6 +196,11 @@ class ModelsTest {
         assertEquals("tmt-export-20261224-1302.zip", second.name)
         assertEquals(listOf(second.name), exports.list()?.toList())
         assertFalse(first.exists())
+        // Deleting sessions leaves the export: the app it was shared with
+        // may still be reading it. The app's next start removes it.
+        research.deleteAll()
+        assertTrue(second.exists())
+        research.save(finishedSession("P01").record(testEnvironment))
         val names = ZipInputStream(second.inputStream()).use { zip -> generateSequence { zip.nextEntry }.map { it.name }.toList() }
         assertEquals(
             listOf("tmt-export-20261224-1302.json", "tmt-sessions-20261224-1302.csv", "tmt-targets-20261224-1302.csv", "tmt-sessions-20261224-1302.json"),

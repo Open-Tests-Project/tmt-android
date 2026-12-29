@@ -72,7 +72,7 @@ private fun started(record: TrailSessionRecord, time: FormatStyle): String =
  */
 @Throws(IOException::class)
 fun share(context: Context, research: ResearchModel, selection: SessionSelection): Boolean {
-    val file = research.export(File(context.cacheDir, "exports"), Device.app, selection) ?: return false
+    val file = research.export(exportsFolder(context), Device.app, selection) ?: return false
     val address = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".files", file)
     val send = Intent(Intent.ACTION_SEND)
         .setType("application/zip")
