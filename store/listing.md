@@ -16,7 +16,7 @@ is turned on for this repository, branch `master`, folder `/docs`)
 
 **Name:** Trail Making Test
 
-**Short description:** Connect numbers and letters in order. For research; sends nothing.
+**Short description:** Open source. Connect numbers and letters in order. For research; sends nothing.
 
 **Full description:**
 
@@ -56,7 +56,7 @@ For studies: you can label the time point of the sessions ("before", "after"), a
 
 **Nome:** Trail Making Test
 
-**Descrizione breve:** Collega numeri e lettere in ordine. Per la ricerca; non invia nulla.
+**Descrizione breve:** Open source. Collega numeri e lettere in ordine. Per ricerca; non invia nulla.
 
 **Descrizione completa:**
 
