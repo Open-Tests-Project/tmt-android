@@ -90,8 +90,8 @@ class DefinitionTest {
         assertEquals("it", definition.language(listOf("it_IT")))
         assertEquals("en", definition.language(listOf("fr-FR", "de")))
         assertEquals("en", definition.language(emptyList()))
-        assertEquals("Trail making", definition.displayName("it"))
-        assertEquals("Trail making", definition.displayName("fr"))
+        assertEquals("Trail Making Test", definition.displayName("it"))
+        assertEquals("Trail Making Test", definition.displayName("fr"))
     }
 
     @Test

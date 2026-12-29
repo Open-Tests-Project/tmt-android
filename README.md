@@ -14,9 +14,10 @@ means, turns a session into saved research data and writes what a
 researcher exports. The app is the screens around it: the full test with 25
 circles and a short form with 13 larger ones for a phone, answered by
 drawing a line or by touching each circle, with a finger or a stylus, in
-English and Italian. **The app has run on an emulator only**, not yet on a
-real phone or tablet. It is meant to update the earlier app on Google Play;
-nothing has been uploaded yet.
+English and Italian. Version 2.0.0 is on
+[Google Play](https://play.google.com/store/apps/details?id=com.zsimo.trailmakingtest)
+since 27 December 2026, after a trial on a real phone, and updates the
+earlier app there.
 
 The earlier app (version 1.4, package `com.zsimo.trailmakingtest`) is in
 this repository's history, at the commit `0f64a1b`: `git checkout 0f64a1b`
@@ -157,14 +158,14 @@ scripts/test.sh                 # the shared files, the icon, every test, and a 
 
 The app's id is `com.zsimo.trailmakingtest`, the earlier app's on Google
 Play, so that this one updates it; the iOS app's is `com.zsimolabs.tmt`. A
-debug build is `com.zsimo.trailmakingtest.debug`. The version is 2.0.0, code
-12: the last of the earlier app is 1.4, code 11. The id is in every saved
+debug build is `com.zsimo.trailmakingtest.debug`. The version is 2.0.1, code
+13: the last of the earlier app is 1.4, code 11, and 2.0.0 is 12. The id is in every saved
 session, as the app that made it.
 
 **A build for Google Play** has to be signed with the key of the earlier
 app. It is the key the IAT for Android is signed with (read from the
 published 1.4: a certificate of August 2011 whose SHA-256 begins `2d357455`
-and ends `7bb473`). Nothing has been uploaded yet.
+and ends `7bb473`).
 
 ```sh
 scripts/sign-release.sh /path/to/keystore [alias]     # in your own terminal: it asks for the password
@@ -386,11 +387,9 @@ date is the day it goes online.
 
 ## Not here yet
 
-- **A real device.** The app has run on an emulator only. Drawing with a
-  finger and with a stylus, the timing on a real display, the sounds, the
-  vibration and a screen reader are still to be tried on a phone and on a
-  tablet.
-- **Google Play.** No version 2 has been uploaded yet.
+- **More real devices.** The app has been tried on one phone. A tablet, a
+  stylus, a screen reader and the timing on displays of 90 or 120 Hz are
+  still to be tried.
 - **Measuring the screen.** The millimetres of a saved session come from
   the pixels per inch the device reports, which is wrong on some models. A
   way for the researcher to measure the screen once is planned for later.

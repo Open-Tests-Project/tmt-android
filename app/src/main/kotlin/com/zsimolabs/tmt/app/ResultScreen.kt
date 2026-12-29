@@ -77,7 +77,10 @@ fun ResultScreen(session: SessionModel, record: TrailSessionRecord?, strings: St
                 }
             }
             Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) {
-                Button(onClick = onClose, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().testTag("doneButton")) {
+                Button(
+                    onClick = onClose, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().testTag("doneButton"),
+                    colors = largeButtonColors(),
+                ) {
                     Text(strings.done, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 6.dp))
                 }
             }

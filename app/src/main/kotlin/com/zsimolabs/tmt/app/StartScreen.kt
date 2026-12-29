@@ -126,6 +126,7 @@ fun StartScreen(model: AppModel, research: ResearchModel, onSettings: () -> Unit
                             if (session == null) sheetsFailed = true else onStart(session)
                         },
                         modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().testTag("startButton"),
+                        colors = largeButtonColors(),
                     ) {
                         Text(strings.start, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 6.dp))
                     }

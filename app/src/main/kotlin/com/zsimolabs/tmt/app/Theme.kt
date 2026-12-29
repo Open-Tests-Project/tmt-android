@@ -1,6 +1,8 @@
 package com.zsimolabs.tmt.app
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -26,6 +28,15 @@ fun TmtTheme(tokens: Tokens, dark: Boolean = isSystemInDarkTheme(), content: @Co
         MaterialTheme(colorScheme = scheme(tokens, dark), content = content)
     }
 }
+
+/**
+ * A large button: the dark green of a light screen on a dark one too, close to
+ * the green of the app's icon, with white words. The iOS app's are the same.
+ */
+@Composable
+fun largeButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
+    containerColor = Color(LocalTokens.current.accent.light), contentColor = Color(LocalTokens.current.onAccent.light),
+)
 
 fun scheme(tokens: Tokens, dark: Boolean): ColorScheme {
     val accent = Color(tokens.accent.of(dark))

@@ -350,7 +350,10 @@ private fun ColumnScope.InstructionsPage(page: SessionModel.Page, input: TrailIn
         }
     }
     Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) {
-        Button(onClick = onStart, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().testTag("startSheet")) {
+        Button(
+            onClick = onStart, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().testTag("startSheet"),
+            colors = largeButtonColors(),
+        ) {
             Text(
                 if (page.isPractice) strings.startPractice else strings.startSheet,
                 style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 6.dp),

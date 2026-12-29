@@ -87,7 +87,7 @@ class SessionModelTest {
         val record = session.record(testEnvironment, dpPerInch = 160.0)
         assertEquals("P01", record.participant)
         assertEquals("trail-making-short", record.test.id)
-        assertEquals("Trail making, short form", record.test.name)
+        assertEquals("Trail Making Test, short form", record.test.name)
         assertEquals(listOf("A", "B"), record.summary.parts.map { it.id })
         assertTrue(record.summary.parts.all { it.completed && it.mistakes == 0 })
         assertEquals(360.0, record.display.sheetWidthPoints)

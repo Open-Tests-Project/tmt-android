@@ -5,8 +5,8 @@ with the app. They are typed into the Play Console by hand; nothing here is
 sent by itself. Google's limits: a name of 30 characters, a short
 description of 80, a full description of 4000, release notes of 500.
 
-The page is the earlier app's, `com.zsimo.trailmakingtest`, which version
-2.0.0 updates.
+The page is the earlier app's, `com.zsimo.trailmakingtest`, which this one
+updates since version 2.0.0.
 
 **Privacy policy:** https://open-tests-project.github.io/tmt-android/privacy.html
 (`docs/privacy.html`; it works once `docs/` is on `master` and GitHub Pages
@@ -44,15 +44,11 @@ This version was written again from the start. Its sheets are new, so times cann
 
 In English and Italian. The app is free and open source (MIT licence), part of the Open Tests Project: github.com/Open-Tests-Project/tmt-android
 
-**Release notes:**
+**Release notes, 2.0.1:**
 
-Written again from the start.
-• New sheets at every session, or the same for everyone
-• A short form with 13 larger circles for phones; the test with 25 is in the settings
-• Draw one line, or touch each circle
-• Research mode: saved sessions, exported as one zip file
-• English and Italian
-Times cannot be compared with those of version 1.
+The test is now called "Trail Making Test" everywhere in the app.
+On a dark screen the green is stronger and the large buttons are easier to read.
+The test itself has not changed, and your saved sessions stay on the device.
 
 ## Italiano (it-IT)
 
@@ -86,15 +82,11 @@ Questa versione è stata riscritta da capo. I fogli sono nuovi: i tempi non sono
 
 In italiano e in inglese. L'app è gratuita e open source (licenza MIT) e fa parte dell'Open Tests Project: github.com/Open-Tests-Project/tmt-android
 
-**Note di rilascio:**
+**Note di rilascio, 2.0.1:**
 
-Riscritta da capo.
-• Fogli nuovi a ogni sessione, o uguali per tutti
-• Una forma breve con 13 cerchi più grandi per i telefoni; il test con 25 è nelle impostazioni
-• Si traccia una sola linea o si tocca ogni cerchio
-• Modalità ricerca: sessioni salvate, esportate in un unico file zip
-• Italiano e inglese
-I tempi non sono confrontabili con quelli della versione 1.
+Il test ora si chiama "Trail Making Test" ovunque nell'app.
+Su uno schermo scuro il verde è più deciso e i pulsanti grandi si leggono meglio.
+Il test in sé non è cambiato, e le sessioni salvate restano sul dispositivo.
 
 ## Pictures
 

@@ -21,8 +21,8 @@ android {
         // Google Play takes nothing built for less than Android 16.
         targetSdk = 36
         // The last version of the earlier app is 1.4, code 11.
-        versionCode = 12
-        versionName = "2.0.0"
+        versionCode = 13
+        versionName = "2.0.1"
     }
 
     buildTypes {
