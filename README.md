@@ -19,6 +19,10 @@ English and Italian. Version 2.0.0 is on
 since 27 December 2026, after a trial on a real phone, and updates the
 earlier app there.
 
+What each version brings, and the commit it was built from, is on the
+[Releases](https://github.com/Open-Tests-Project/tmt-android/releases) page, made from the files in
+[`releases/`](releases/).
+
 The earlier app (version 1.4, package `com.zsimo.trailmakingtest`) is in
 this repository's history, at the commit `0f64a1b`: `git checkout 0f64a1b`
 shows it. Nothing of its code is in the files here now. The licence in this

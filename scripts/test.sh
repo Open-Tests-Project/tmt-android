@@ -9,6 +9,8 @@ python3 scripts/shared_files.py check
 # change to one of them is not made without saying whether what is measured
 # changed with it.
 python3 scripts/measurement.py check
+# The release files name commits whose code has their versions.
+python3 scripts/release.py check
 # The launcher icon is what the project's picture of it gives.
 python3 scripts/make_launcher_icon.py --check
 # Gradle needs a Java. When none is set up, use the one inside Android Studio.
