@@ -38,6 +38,7 @@ computer, with no device and no emulator.
 | `SheetGenerator.kt` | Makes a sheet from a seed, by the method `untangle-2`: where the circles are and in which order the trail visits them |
 | `TrailSheet.kt` | One sheet as it is shown and saved, and the sheets of a session in order |
 | `TrailRun.kt` | One sheet being worked on: takes the taps or the drawn line with their times, and decides what is reached, what is a mistake, when the time is up |
+| `Measurement.kt` | The app's measurement version, a number saved with every session: see below |
 | `TrailSessionRecord.kt` | A session as research data (`open-tests/trail-session`, version 1): the JSON file, the sessions table and the targets table |
 | `SessionArchive.kt` | Keeps saved sessions in a folder, one file each, and reads them back newest first |
 | `SessionExport.kt` | What a researcher takes away: which saved sessions a selection holds, and the one zip of their tables, with a first file that says what the export is. The zip is written here byte by byte |
@@ -60,7 +61,7 @@ dynamic colour) are not used, so that two phones look alike.
 |---|---|
 | `MainActivity.kt` | Starts the app and holds its screens, one on top of the other |
 | `Tokens.kt`, `Theme.kt` | Read the tokens file and turn it into Material's colours |
-| `Strings.kt` | The app's own texts in English and Italian: those of the iOS app, copied by `scripts/copy_texts.py` and not edited here. A test's texts are in its file |
+| `Strings.kt` | The app's own texts in English and Italian: those of the iOS app, copied by `scripts/copy_texts.py` and not edited here. The four texts of the time point are the IAT's, kept in that script until the iOS app has them at the commit it copies from. A test's texts are in its file |
 | `Models.kt` | Which test is chosen; how a session is answered; research mode, the saved sessions and their export |
 | `SessionModel.kt` | One session from the first instructions to the end: which page is showing, the sheets done, what interrupted them, and the record that is saved |
 | `SheetController.kt` | One sheet on screen without the drawing: which touches count, when the sheet appeared, its time limit, what is shown as a mistake |
@@ -71,12 +72,49 @@ dynamic colour) are not used, so that two phones look alike.
 | `Markdown.kt` | The links inside the app's own sentences: `[words](address)` |
 | `ProjectLine.kt` | The line "Part of the Open Tests Project" with the project's small picture and a link to the project, at the end of the page about the test and nowhere else: the same words in the same place in every app of the project |
 | `SettingsScreen.kt`, `SessionsScreen.kt` | The researcher's screens: settings, saved sessions, one session |
-| `ExportScreen.kt` | The export page: which tests, which days; then the share sheet |
+| `ExportScreen.kt` | The export page: which tests, which time points, which days; then the share sheet |
 
 **The two tests.** A phone starts with the short form and a screen of 600 dp
 or more across its shorter side with the full test; the settings choose,
 and the choice is remembered. They are two tests: their times cannot be
 compared, and every saved session says which it was.
+
+**The time point.** In research mode the settings have a field for a label
+that says when in a study the sessions take place ("before", "after", "2").
+It is kept until it is changed, the start screen shows it under the words
+"Research mode", and every session started while it is set is saved with it
+(`timePoint`), without spaces around it. The tables have it in the column
+`time_point`, a saved session shows it, and the export page offers a choice
+of time points when the saved sessions have more than one.
+
+**The measurement version.** Every saved session names the app's version,
+which changes for many reasons that leave the measurement alone. So it also
+names a second number, `environment.measurementVersion`, in the tables
+`measurement_version`: it is raised only when a change touches what is
+measured (the timing, what is shown during a sheet and where, the procedure,
+how a touch is taken), so sessions of this app with one number were measured
+in the same way. The number is 1 from version 2.0.1; a session saved before
+has none. It is this app's own: the same number in the iOS app says nothing
+about this one. `measurement.json` names the files that measure, each with
+its SHA-256, and has the log of the numbers; the shared repository's README
+has the rule.
+
+```sh
+python3 scripts/measurement.py check                           # the measuring files are the ones recorded
+python3 scripts/measurement.py update                          # one changed, and what is measured did not
+python3 scripts/measurement.py update --raise "What changed."  # it did: the next number, in the code and in the log
+```
+
+`scripts/test.sh` runs the check, and stops when a measuring file was
+changed without one of the two answers. The files that measure are the
+sheet generator, the sheet, the run and the test file's reader in the core,
+with the random generator; in the app the session, its screens, the sheet's
+controller and its drawing, the moving example, what takes the times and
+plays the sounds, the two sounds, and the tokens file the sheet's colours
+and line widths come from. Not among them: what saves and exports a
+session, the settings (each one a session ran with is saved in it), the test
+files, which have their own version, and `Strings.kt`, although a few of its
+words are shown above a sheet.
 
 **How the times are taken.** Everything is on the clock of
 `System.nanoTime()`, and every saved session says in words which of these
@@ -130,7 +168,7 @@ that Android leaves out of every backup, and nothing of the app goes to a
 backup or to another device. An export is one zip, written to the app's
 cache and handed to the app the researcher picks, and only that file. The
 export page is the iOS app's, with the same words: which tests, which
-days. A day is a day of the device's calendar.
+time points, which days. A day is a day of the device's calendar.
 
 **The end of the about page** is the same in every app of the project, in
 this order: where the source code is, where to report a problem or offer a
@@ -152,7 +190,7 @@ runs from Android 8). `scripts/test.sh` finds a Java in Android Studio's
 usual place.
 
 ```sh
-scripts/test.sh                 # the shared files, the icon, every test, and a debug build
+scripts/test.sh                 # the shared files, the measuring files, the icon, every test, and a debug build
 ./gradlew :app:installDebug     # onto a connected phone or a running emulator
 ```
 
@@ -237,7 +275,7 @@ val table = TrailSessionRecord.sessionsCsv(SessionArchive(folder).loadAll())
 scripts/test.sh
 ```
 
-It checks the shared files and the launcher icon, runs the tests of the core
+It checks the shared files, the measuring files and the launcher icon, runs the tests of the core
 and of the app, and builds the debug app. Gradle needs a Java; when none is
 set up, the script uses the one inside Android Studio.
 
@@ -274,16 +312,17 @@ What the tests hold the core to:
   scripted touches; the same script is in `ExportExamplesTest`, and what
   this core records from it has to be the saved sessions, to the last digit
   of every time and every place. Two of the four say how large the app's
-  window and the system's text were.
+  window and the system's text were, two have a time point, and two a
+  measurement version.
 
   ```sh
   TMT_WRITE_EXAMPLES=/some/folder scripts/test.sh
   ```
 
   writes the sessions and their tables as this core makes them to a folder.
-- **The shared selections** (`export/selection-cases.json`): 12 selections
-  of those four sessions, by test and by the instants a session started
-  between, each with the sessions it holds. The export itself is one zip;
+- **The shared selections** (`export/selection-cases.json`): 19 selections
+  of those four sessions, by test, by time point and by the instants a
+  session started between, each with the sessions it holds. The export itself is one zip;
   `SessionExportTest` reads it back with Java's own reader, and the zip it
   writes with `TMT_WRITE_EXAMPLES` set is the example in the shared
   repository, where a check written in Python reads it and holds its
@@ -318,14 +357,16 @@ shared touches running. They notice 65. The other six change nothing that
 can be seen: a guard that cannot be met, circles that would have to
 overlap. Ten of the 65 were noticed only after a case was written for each.
 
-What the tests hold the app to (47 tests, on a computer, with a clock, frames
+What the tests hold the app to (51 tests, on a computer, with a clock, frames
 and settings the tests move by hand):
 
 - **The models**: which test a phone and a larger screen start with; that
   the settings are remembered; that nothing is saved outside research mode;
   the study's sheet number; the export as one zip in a folder emptied of
   earlier ones; the days of the export page as days of the device's
-  calendar.
+  calendar; the time point, which a session has only in research mode and
+  when it is not empty, and which can be switched off on the export page;
+  that a session carries the app's measurement version.
 - **A session**: its steps; what the instructions say before each sheet;
   the record it saves, with the sizes in millimetres only when the device
   gives a density; that a stopped session keeps the sheet being worked on,

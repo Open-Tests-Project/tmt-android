@@ -1,0 +1,99 @@
+{
+  "format": "open-tests/measurement",
+  "formatVersion": 1,
+  "version": 1,
+  "constant": {
+    "file": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/Measurement.kt",
+    "pattern": "const val MEASUREMENT_VERSION = ([0-9]+)"
+  },
+  "measures": [
+    "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/Measurement.kt",
+    "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/Kit.kt",
+    "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/SheetGenerator.kt",
+    "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/TrailDefinition.kt",
+    "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/TrailRun.kt",
+    "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/TrailSheet.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/Demo.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/Device.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/SessionModel.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/SessionScreen.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/SheetController.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/SheetSurface.kt",
+    "app/src/main/kotlin/com/zsimolabs/tmt/app/Tokens.kt",
+    "app/src/main/assets/design/open-tests.tokens.json",
+    "app/src/main/res/raw/*.wav"
+  ],
+  "files": [
+    {
+      "path": "app/src/main/assets/design/open-tests.tokens.json",
+      "sha256": "06daf3f7adbf1e28041129b59e2aac13c2d9ca869741ddf769585f12585eaa78"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/Demo.kt",
+      "sha256": "d0ddf980ab2d3e99299d6824e4b65b10ff6056e01540d830f84d7d67557a1850"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/Device.kt",
+      "sha256": "5b50eb87f7e97d55b5274785d75a404018dd97cdf7f63f4e4ad5ce2190cafeec"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/SessionModel.kt",
+      "sha256": "78f8605e5d908ec81d03401ec60d30aee098c9606e0e4b519e7dd3bcfddc6142"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/SessionScreen.kt",
+      "sha256": "2c1af9a9271b170b0f0b86700c3a356ca09d4cef09756cf2d14233c0ea475ca2"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/SheetController.kt",
+      "sha256": "ec4de5dfd04032d8f2f3dea31f2477204c4be02255611d359f080a8c7ae3f5a2"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/SheetSurface.kt",
+      "sha256": "d410fc44fda5c77215fbfbaeb09b41466526e50dddb21967632094ce88a55049"
+    },
+    {
+      "path": "app/src/main/kotlin/com/zsimolabs/tmt/app/Tokens.kt",
+      "sha256": "3ea2b03ea01254e0a536568ef8b2bc21946ddaf36f80dc46f7fba9e86cc10ccf"
+    },
+    {
+      "path": "app/src/main/res/raw/mistake.wav",
+      "sha256": "793b61ded7f432c18daed1dd77038e14d0622aaae56b3768297481eccdd78022"
+    },
+    {
+      "path": "app/src/main/res/raw/reached.wav",
+      "sha256": "57307da82da269d2e48f6fd178c3672478b1d202018ae52f4ddc401ac94ac0f2"
+    },
+    {
+      "path": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/Kit.kt",
+      "sha256": "9fab928775cab5cb4fc6516097493e87a3fab25571380a38b463bbbcba242dcb"
+    },
+    {
+      "path": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/Measurement.kt",
+      "sha256": "28bae67b806eaae1abf4f32272ea5789b5e327f7ae708b1314b5eb7c80980209"
+    },
+    {
+      "path": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/SheetGenerator.kt",
+      "sha256": "2c6296ead440845386baae1f38bf9270a943a1e42de1b103c9ce24e84cc2177e"
+    },
+    {
+      "path": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/TrailDefinition.kt",
+      "sha256": "f72371f091471b446904e96510166a5982046edad0cb6d65d21b74814ec58a3f"
+    },
+    {
+      "path": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/TrailRun.kt",
+      "sha256": "87a348e9f1740124b09870bdb8b18cabab61130ad5b16df9f39be7200eeb1a26"
+    },
+    {
+      "path": "tmtcore/src/main/kotlin/com/zsimolabs/tmt/core/TrailSheet.kt",
+      "sha256": "44b81dd467f3cf1ed21d447a634f6d00c5ef0afbc964d8012f0211daffc5f41c"
+    }
+  ],
+  "log": [
+    {
+      "version": 1,
+      "date": "2026-12-29",
+      "what": "The first number: the app as it is in version 2.0.1."
+    }
+  ]
+}

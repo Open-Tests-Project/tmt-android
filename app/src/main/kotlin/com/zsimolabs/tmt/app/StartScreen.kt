@@ -77,6 +77,7 @@ fun newSession(
                 participant = if (research.isEnabled) participant else "",
                 handUsed = if (research.asksForHand) handUsed else null,
                 writingHand = if (research.asksForHand) writingHand else null,
+                timePoint = research.currentTimePoint,
                 settings = settings,
             )
         } catch (_: SheetGeneratorException) {
@@ -151,6 +152,13 @@ fun StartScreen(model: AppModel, research: ResearchModel, onSettings: () -> Unit
                                 strings.researchMode, Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                                 color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        // Whoever holds the device sees with which time point the session will be saved.
+                        research.currentTimePoint?.let {
+                            Text(
+                                "${strings.timePoint}: $it", Modifier.testTag("timePointNote"),
+                                color = secondary, style = MaterialTheme.typography.labelMedium,
                             )
                         }
                     }

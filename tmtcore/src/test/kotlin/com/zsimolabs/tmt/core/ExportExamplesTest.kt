@@ -31,11 +31,16 @@ import kotlin.test.assertTrue
 class ExportExamplesTest {
     private fun at(seconds: Double) = moment(1_800_000_000 + seconds)
 
-    /** [window] is the size of the app's window, when the session says it; then [textScale] is the text size setting. */
+    /**
+     * [window] is the size of the app's window, when the session says it; then [textScale] is the text size setting.
+     * [measurementVersion] is the app's measurement version, for the sessions that have one.
+     */
     private fun environment(
         model: String, system: String, hz: Double?, window: Pair<Double, Double>? = null, textScale: Double? = null,
+        measurementVersion: Int? = null,
     ) = RunEnvironment(
-        app = "tmt", appVersion = "1.0", appBuild = "1", deviceModel = model, system = system,
+        app = "tmt", appVersion = "1.0", appBuild = "1", measurementVersion = measurementVersion,
+        deviceModel = model, system = system,
         systemVersion = "27.0", displayHz = hz, onsetClock = "frame", responseClock = "touch",
         windowWidth = window?.first, windowHeight = window?.second, textScale = textScale,
     )
@@ -93,9 +98,10 @@ class ExportExamplesTest {
                 soundOnReached = false, vibrationOnMistake = false, resultShown = false, countdownSeconds = 3,
             ),
             display = Display.of(700.0, 0.1, 0.75, 132.0, Display.DensityBasis.DEVICE_TYPE),
-            environment = environment("iPad16,3", "iPadOS", 120.0, window = 834.0 to 1210.0, textScale = 1.0),
+            environment = environment("iPad16,3", "iPadOS", 120.0, window = 834.0 to 1210.0, textScale = 1.0, measurementVersion = 1),
             id = UUID.fromString("00000000-0000-4000-8000-000000000001"),
             handUsed = TrailSessionRecord.Hand.LEFT, writingHand = TrailSessionRecord.WritingHand.RIGHT,
+            timePoint = "before",
         )
     }
 
@@ -120,7 +126,8 @@ class ExportExamplesTest {
      * Part B: the line enters a wrong circle, comes back and goes on; after
      * fifteen circles a call takes the app from the front, and the five
      * minutes end during it. The interruption is kept up to the end of the
-     * sheet's time.
+     * sheet's time. Its time point is "after"; the session is from before
+     * the apps saved their measurement version.
      */
     private fun drawnUntilTheTimeRanOut(): TrailSessionRecord {
         val definition = TrailDefinition.bundled("trail-making")
@@ -171,6 +178,7 @@ class ExportExamplesTest {
             display = Display.of(620.45, 0.1, 0.75, 163.0, Display.DensityBasis.KNOWN_MODEL),
             environment = environment("iPad16,1", "iPadOS", 60.0),
             id = UUID.fromString("00000000-0000-4000-8000-000000000002"),
+            timePoint = "after",
         )
     }
 
@@ -225,7 +233,7 @@ class ExportExamplesTest {
                 soundOnReached = false, vibrationOnMistake = false, resultShown = false, countdownSeconds = 3,
             ),
             display = Display.of(370.0, 0.19, 0.55, 153.33, Display.DensityBasis.DEVICE_TYPE),
-            environment = environment("iPhone17,3", "iOS", 120.0, window = 402.0 to 874.0, textScale = 1.35),
+            environment = environment("iPhone17,3", "iOS", 120.0, window = 402.0 to 874.0, textScale = 1.35, measurementVersion = 2),
             id = UUID.fromString("00000000-0000-4000-8000-000000000004"),
         )
     }
@@ -270,6 +278,8 @@ class ExportExamplesTest {
         assertTrue(examples[2].summary.parts.map { it.id } == listOf("A") && examples[2].sheets.size == 3)
         assertTrue(examples[2].display.circleDiameterMm == null && examples[2].environment.displayHz == null)
         assertEquals("α", examples[3].sheets[3].sheet.targets[1].label)
+        assertEquals(listOf("before", "after", null, null), examples.map { it.timePoint })
+        assertEquals(listOf(1, null, null, 2), examples.map { it.environment.measurementVersion })
     }
 
     @Test

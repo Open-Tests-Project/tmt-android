@@ -28,6 +28,8 @@ import java.util.zip.Deflater
 data class SessionSelection(
     /** The ids of the tests whose sessions are wanted. */
     val tests: Set<String>? = null,
+    /** The time points wanted, as they are written. The empty text stands for a session that has none. */
+    val timePoints: Set<String>? = null,
     /** Sessions started at this instant or later. */
     val from: Instant? = null,
     /** Sessions started before this instant. */
@@ -35,6 +37,7 @@ data class SessionSelection(
 ) {
     fun holds(record: TrailSessionRecord): Boolean =
         (tests == null || record.test.id in tests) &&
+            (timePoints == null || record.timePoint.orEmpty() in timePoints) &&
             (from == null || record.startedAt >= from) &&
             (before == null || record.startedAt < before)
 
@@ -97,6 +100,7 @@ class SessionExport private constructor(
                 put("stamp", stamp)
                 putJsonObject("selection") {
                     selection.tests?.let { put("tests", JsonArray(it.sorted().map(::JsonPrimitive))) }
+                    selection.timePoints?.let { put("timePoints", JsonArray(it.sorted().map(::JsonPrimitive))) }
                     selection.from?.let { put("from", Timestamp.text(it)) }
                     selection.before?.let { put("before", Timestamp.text(it)) }
                 }

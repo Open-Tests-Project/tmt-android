@@ -29,6 +29,13 @@ data class RunEnvironment(
     val app: String,
     val appVersion: String,
     val appBuild: String,
+    /**
+     * The app's measurement version ([MEASUREMENT_VERSION] for a session
+     * this app runs): a whole number from 1, raised only when a change
+     * touches what is measured. Missing in records written before the apps
+     * saved it.
+     */
+    val measurementVersion: Int? = null,
     /** The hardware's own name for the model. */
     val deviceModel: String,
     val system: String,
@@ -56,7 +63,11 @@ data class RunEnvironment(
      * decimals. Larger text may be scaled by less.
      */
     val textScale: Double? = null,
-)
+) {
+    init {
+        require(measurementVersion == null || measurementVersion >= 1) { "a measurement version is a whole number from 1" }
+    }
+}
 
 /** Why a file is not a saved session this core reads. */
 sealed class TrailSessionRecordException(message: String) : Exception(message) {
@@ -87,6 +98,12 @@ data class TrailSessionRecord(
     val id: UUID,
     /** The participant code the researcher typed. May be empty. */
     val participant: String,
+    /**
+     * The researcher's label for when in a study the session took place
+     * ("before", "after", "2"). Without spaces around it, and left out when
+     * there is none.
+     */
+    val timePoint: String? = null,
     /**
      * The hand the participant answered with and the hand they write with,
      * when the researcher recorded them. Whether the test was taken with
@@ -301,6 +318,7 @@ data class TrailSessionRecord(
             id: UUID = UUID.randomUUID(),
             handUsed: Hand? = null,
             writingHand: WritingHand? = null,
+            timePoint: String? = null,
         ): TrailSessionRecord {
             val sheets = runs.map(Sheet::of)
             val parts = sheets.filter { !it.sheet.isPractice }.map {
@@ -324,6 +342,7 @@ data class TrailSessionRecord(
             }
             return TrailSessionRecord(
                 format = FORMAT, formatVersion = CURRENT_FORMAT_VERSION, id = id, participant = participant,
+                timePoint = timePoint?.trim()?.ifEmpty { null },
                 handUsed = handUsed, writingHand = writingHand,
                 startedAt = Timestamp.rounded(startedAt), finishedAt = Timestamp.rounded(finishedAt),
                 test = test, settings = settings, sheets = sheets,
@@ -399,14 +418,14 @@ data class TrailSessionRecord(
             "sheet_width_mm", "sheet_height_mm", "circle_diameter_mm", "density_basis",
             "device_model", "system", "system_version", "display_hz", "app_version", "app_build",
             "window_width", "window_height", "text_scale",
-            "test_file_sha256",
+            "test_file_sha256", "time_point", "measurement_version",
         )
 
         val targetColumns = listOf(
             "session_id", "participant", "test_id", "test_version", "language", "started_at", "input",
             "part", "practice", "sheet", "generator", "seed", "trail_length", "near_trail",
             "position", "label", "x", "y", "distance",
-            "reached_ms", "segment_ms", "mistakes_before",
+            "reached_ms", "segment_ms", "mistakes_before", "time_point",
         )
 
         /**
@@ -460,7 +479,8 @@ data class TrailSessionRecord(
                     Tables.number(environment.displayHz, 0), environment.appVersion, environment.appBuild,
                     Tables.number(environment.windowWidth, 1), Tables.number(environment.windowHeight, 1),
                     Tables.number(environment.textScale, 2),
-                    record.test.fileSha256.orEmpty(),
+                    record.test.fileSha256.orEmpty(), record.timePoint.orEmpty(),
+                    environment.measurementVersion?.toString().orEmpty(),
                 )
                 rows += row
             }
@@ -496,6 +516,7 @@ data class TrailSessionRecord(
                             Tables.number(target.y, 4), Tables.number(distance, 4),
                             Tables.number(reached, 1), Tables.number(segment, 1),
                             entry.mistakes.count { it.expected == index }.toString(),
+                            record.timePoint.orEmpty(),
                         )
                     }
                 }

@@ -48,8 +48,8 @@ import java.time.format.FormatStyle
 import java.util.Locale
 
 /**
- * Which of the saved sessions to export: of which tests, of which days. Untouched, it exports them all. The page and its
- * words are those of the iOS app.
+ * Which of the saved sessions to export: of which tests, of which time points, of which days. Untouched, it exports them
+ * all. The page and its words are those of the iOS app.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -92,6 +92,18 @@ fun ExportScreen(model: AppModel, research: ResearchModel, onClose: () -> Unit) 
                     for (test in choices.tests) {
                         SwitchRow(test.name, test.id !in choices.testsOff, "exportTest", detail = "${test.id} · ${test.sessions}") { on ->
                             choices.testsOff = if (on) choices.testsOff - test.id else choices.testsOff + test.id
+                        }
+                    }
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                }
+                if (choices.offersTimePoints) {
+                    SectionTitle(strings.timePoints)
+                    for (point in choices.timePoints) {
+                        SwitchRow(
+                            point.name.ifEmpty { strings.timePointNone }, point.id !in choices.timePointsOff, "exportTimePoint",
+                            detail = point.sessions.toString(),
+                        ) { on ->
+                            choices.timePointsOff = if (on) choices.timePointsOff - point.id else choices.timePointsOff + point.id
                         }
                     }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))

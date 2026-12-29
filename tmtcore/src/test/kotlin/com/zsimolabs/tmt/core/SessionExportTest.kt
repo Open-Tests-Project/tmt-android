@@ -36,6 +36,7 @@ class SessionExportTest {
 
     private fun selection(given: JsonObject) = SessionSelection(
         tests = given["tests"]?.jsonArray?.map { it.jsonPrimitive.content }?.toSet(),
+        timePoints = given["timePoints"]?.jsonArray?.map { it.jsonPrimitive.content }?.toSet(),
         from = given["from"]?.let { Timestamp.parse(it.jsonPrimitive.content) },
         before = given["before"]?.let { Timestamp.parse(it.jsonPrimitive.content) },
     )
@@ -48,9 +49,12 @@ class SessionExportTest {
     @Test
     fun everySelectionHoldsTheSessionsItsCaseSays() {
         val cases = Json.parseToJsonElement(resource("export/selection-cases.json")).jsonObject.getValue("cases").jsonArray.map { it.jsonObject }
-        assertEquals(12, cases.size)
+        assertEquals(19, cases.size)
         assertEquals(4, saved.size)
+        val parts = setOf("tests", "timePoints", "from", "before")
         val wrong = cases.mapNotNull { case ->
+            // A part this test does not read would be passed over, and its case would pass for nothing.
+            assertEquals(emptySet(), case.getValue("selection").jsonObject.keys - parts, case.getValue("name").toString())
             val chosen = selection(case.getValue("selection").jsonObject)
             val expected = case.getValue("sessions").jsonArray.map { it.jsonPrimitive.int }
             val found = saved.indices.filter { chosen.holds(saved[it]) }
@@ -105,6 +109,21 @@ class SessionExportTest {
             File(folder).mkdirs()
             File(folder, export.name).writeBytes(export.zip)
         }
+    }
+
+    @Test
+    fun theTimePointsAskedForAreWrittenInTheFirstFile() {
+        // The sessions without a time point are asked for with the empty text, which comes first when sorted.
+        val chosen = SessionSelection(timePoints = setOf("before", ""))
+        val export = checkNotNull(SessionExport.of(saved, chosen, app, now))
+        assertEquals(listOf("P01", "", "Π-01"), export.sessions.map { it.participant })
+        val about = Json.parseToJsonElement(export.files[0].bytes.decodeToString()).jsonObject
+        assertEquals(Json.parseToJsonElement("""{"timePoints": ["", "before"]}"""), about.getValue("selection"))
+        assertEquals(3, about.getValue("sessions").jsonPrimitive.int)
+        // A label is compared as it is written, and an empty list holds nothing.
+        assertEquals(listOf("K-07, \"pilot\""), SessionSelection(timePoints = setOf("after")).of(saved).map { it.participant })
+        assertEquals(emptyList(), SessionSelection(timePoints = setOf("After")).of(saved))
+        assertNull(SessionExport.of(saved, SessionSelection(timePoints = emptySet()), app, now))
     }
 
     @Test

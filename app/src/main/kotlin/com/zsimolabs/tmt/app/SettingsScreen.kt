@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.zsimolabs.tmt.core.TrailInput
@@ -119,6 +120,20 @@ fun SettingsScreen(model: AppModel, research: ResearchModel, onSessions: () -> U
 
                     SwitchRow(strings.recordHand, research.recordsHand, "recordHandToggle") { research.recordsHand = it }
                     Footer(strings.recordHandFooter)
+
+                    OutlinedTextField(
+                        value = research.timePoint,
+                        onValueChange = { research.timePoint = it },
+                        label = { Text(strings.timePoint) },
+                        placeholder = { Text(strings.timePointNone) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done,
+                        ),
+                        keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp).testTag("timePointField"),
+                    )
+                    Footer(strings.timePointFooter)
                 }
 
                 // Sessions stay reachable after research mode is switched off,

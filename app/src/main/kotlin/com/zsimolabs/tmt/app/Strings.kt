@@ -14,7 +14,9 @@ import kotlin.math.roundToLong
  * again, not rewritten here. Android's own: the word for a stylus and for
  * a tablet, where iOS names Apple's; this repository's address in place of
  * the iOS app's; and three texts at the end, which iOS has as signs or as
- * the system's words.
+ * the system's words. The texts of the time point (timePoint, timePointNone, timePointFooter, timePoints) are not
+ * yet in the iOS app at that commit: they are the IAT's, kept in the script
+ * until they can be copied.
  */
 class Strings(
     val start: String,
@@ -120,6 +122,10 @@ class Strings(
     val pointer: String,
     val assistive: String,
     val timeRanOut: String,
+    val timePoint: String,
+    val timePointNone: String,
+    val timePointFooter: String,
+    val timePoints: String,
     // Android's own.
     val back: String,
     val delete: String,
@@ -267,6 +273,10 @@ class Strings(
             pointer = "Pointer",
             assistive = "Assistive technology",
             timeRanOut = "time ran out",
+            timePoint = "Time point",
+            timePointNone = "None",
+            timePointFooter = "A label saved with every session from now on, for example “before”, “after” or “2”. Leave it empty for none.",
+            timePoints = "Time points",
             back = "Back",
             delete = "Delete",
             deleteQuestion = "Delete this session?",
@@ -386,6 +396,10 @@ class Strings(
             pointer = "Puntatore",
             assistive = "Tecnologia assistiva",
             timeRanOut = "tempo scaduto",
+            timePoint = "Momento della rilevazione",
+            timePointNone = "Nessuno",
+            timePointFooter = "Un'etichetta salvata con ogni sessione da ora in poi, per esempio “prima”, “dopo” o “2”. Lasciala vuota per non usarla.",
+            timePoints = "Momenti della rilevazione",
             back = "Indietro",
             delete = "Elimina",
             deleteQuestion = "Eliminare questa sessione?",

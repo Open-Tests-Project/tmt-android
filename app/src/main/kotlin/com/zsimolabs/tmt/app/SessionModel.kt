@@ -3,6 +3,7 @@ package com.zsimolabs.tmt.app
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.zsimolabs.tmt.core.MEASUREMENT_VERSION
 import com.zsimolabs.tmt.core.RunEnvironment
 import com.zsimolabs.tmt.core.SheetGeneratorException
 import com.zsimolabs.tmt.core.TrailDefinition
@@ -27,6 +28,8 @@ class SessionModel @Throws(TrailFileException::class, SheetGeneratorException::c
     participant: String,
     val handUsed: TrailSessionRecord.Hand? = null,
     val writingHand: TrailSessionRecord.WritingHand? = null,
+    /** The researcher's label for when in a study the session takes place, when there is one. */
+    val timePoint: String? = null,
     val settings: TrailSessionRecord.Settings,
     private val now: () -> Instant = Instant::now,
     private val uptime: () -> Double = { System.nanoTime() / 1e9 },
@@ -211,7 +214,9 @@ class SessionModel @Throws(TrailFileException::class, SheetGeneratorException::c
     val hasData: Boolean get() = runs.isNotEmpty()
 
     /**
-     * The session as it is saved.
+     * The session as it is saved. It carries this app's measurement
+     * version, whatever [environment] says: the number is of the code that
+     * ran the session.
      *
      * @param environment the device as it was when the session started.
      * @param dpPerInch how many dp of this screen make an inch, as the
@@ -227,6 +232,7 @@ class SessionModel @Throws(TrailFileException::class, SheetGeneratorException::c
             aspectRatio = definition.sheet.aspectRatio, pointsPerInch = dpPerInch,
             densityBasis = dpPerInch?.let { TrailSessionRecord.Display.DensityBasis.DEVICE_TYPE },
         ),
-        environment = environment, handUsed = handUsed, writingHand = writingHand,
+        environment = environment.copy(measurementVersion = MEASUREMENT_VERSION),
+        handUsed = handUsed, writingHand = writingHand, timePoint = timePoint,
     )
 }

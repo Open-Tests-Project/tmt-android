@@ -188,6 +188,7 @@ fun SavedSessionScreen(record: TrailSessionRecord, model: AppModel, research: Re
     val language = record.test.language
     val rows = buildList {
         add(strings.participant to record.participant.ifEmpty { strings.unknownParticipant })
+        record.timePoint?.let { add(strings.timePoint to it) }
         add(strings.test to "${record.test.name} ${record.test.version}")
         add(strings.language to language)
         add(strings.started to started(record, FormatStyle.MEDIUM))

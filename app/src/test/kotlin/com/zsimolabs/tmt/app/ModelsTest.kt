@@ -69,10 +69,11 @@ fun finishedSession(
     settings: TrailSessionRecord.Settings = ResearchModel(Preferences(), Files.createTempDirectory("tmt-none").toFile())
         .also { it.input = TrailInput.TAP }.settingsForNextSession(Random(7)),
     startedAt: Instant = Instant.parse("2026-12-24T10:00:00Z"),
+    timePoint: String? = null,
 ): SessionModel {
     var clock = startedAt
     val session = SessionModel(
-        com.zsimolabs.tmt.core.TrailDefinition.bundled(AppModel.SHORT_TEST), "en", participant, settings = settings,
+        com.zsimolabs.tmt.core.TrailDefinition.bundled(AppModel.SHORT_TEST), "en", participant, timePoint = timePoint, settings = settings,
         now = { clock }, uptime = { 0.0 },
     )
     for (sheet in session.plan.sheets) {
@@ -209,12 +210,99 @@ class ModelsTest {
     }
 
     @Test
+    fun `the time point is kept, and a session has it only in research mode and when it is not empty`() {
+        val preferences = Preferences()
+        val research = ResearchModel(preferences, folder)
+        assertEquals("", research.timePoint)
+        assertNull(research.currentTimePoint)
+
+        research.timePoint = "  before "
+        assertNull(research.currentTimePoint, "research mode is off: no session is saved, and none is labelled")
+        research.isEnabled = true
+        assertEquals("before", research.currentTimePoint)
+        // The field keeps what was typed; another model, as after a restart, reads the same.
+        assertEquals("  before ", ResearchModel(preferences, folder).timePoint)
+        assertEquals("before", ResearchModel(preferences, folder).currentTimePoint)
+
+        research.timePoint = "   "
+        assertNull(research.currentTimePoint)
+    }
+
+    @Test
+    fun `a session is saved with the time point it started with and with the app's measurement version`() {
+        val research = ResearchModel(Preferences(), folder).also { it.isEnabled = true }
+        research.timePoint = "after"
+        val labelled = finishedSession("P01", timePoint = research.currentTimePoint).record(testEnvironment)
+        research.timePoint = ""
+        val plain = finishedSession("P02", timePoint = research.currentTimePoint, startedAt = Instant.parse("2026-12-24T11:00:00Z"))
+            .record(testEnvironment)
+        assertTrue(research.save(labelled) && research.save(plain))
+
+        val saved = research.sessions.associateBy { it.participant }
+        assertEquals("after", saved.getValue("P01").timePoint)
+        assertNull(saved.getValue("P02").timePoint)
+        // The environment the device gives does not name the number: the session does, with the code's own.
+        assertNull(testEnvironment.measurementVersion)
+        assertEquals(
+            listOf(com.zsimolabs.tmt.core.MEASUREMENT_VERSION, com.zsimolabs.tmt.core.MEASUREMENT_VERSION),
+            research.sessions.map { it.environment.measurementVersion },
+        )
+        val rows = TrailSessionRecord.sessionsCsv(research.sessions).lines()
+        assertTrue(rows[0].endsWith(",time_point,measurement_version"))
+        assertTrue(rows[1].endsWith(",after,${com.zsimolabs.tmt.core.MEASUREMENT_VERSION}"))
+        assertTrue(rows[2].endsWith(",,${com.zsimolabs.tmt.core.MEASUREMENT_VERSION}"))
+    }
+
+    @Test
+    fun `the session the start screen makes has the time point of the settings`() {
+        val model = AppModel(Preferences(), listOf("en"), largeScreen = false)
+        val research = ResearchModel(Preferences(), folder).also { it.isEnabled = true }
+        assertNull(assertNotNull(newSession(model, research, "P01", null, null)).timePoint)
+        research.timePoint = " before"
+        val session = assertNotNull(newSession(model, research, "P01", null, null))
+        assertEquals("before", session.timePoint)
+        assertEquals("before", session.record(testEnvironment).timePoint)
+        // Outside research mode nothing is saved, and a session has no label.
+        research.isEnabled = false
+        assertNull(assertNotNull(newSession(model, research, "P01", null, null)).timePoint)
+    }
+
+    @Test
+    fun `a time point switched off on the export page is left out`() {
+        val before = finishedSession("P01", timePoint = "before").record(testEnvironment)
+        val none = finishedSession("P02", startedAt = Instant.parse("2026-12-24T11:00:00Z")).record(testEnvironment)
+        val after = finishedSession("P03", timePoint = "after", startedAt = Instant.parse("2026-12-24T12:00:00Z")).record(testEnvironment)
+
+        // One time point among the saved sessions, or none at all: no choice of time points.
+        assertFalse(ExportChoices(listOf(before), ZoneOffset.UTC).offersTimePoints)
+        assertFalse(ExportChoices(listOf(none), ZoneOffset.UTC).offersTimePoints)
+
+        val choices = ExportChoices(listOf(after, none, before), ZoneOffset.UTC)
+        assertTrue(choices.offersTimePoints)
+        // By name, the sessions without one first.
+        assertEquals(listOf("", "after", "before"), choices.timePoints.map { it.id })
+        assertEquals(listOf(1, 1, 1), choices.timePoints.map { it.sessions })
+        assertNull(choices.selection.timePoints, "nothing switched off: the part is left out")
+        assertEquals(3, choices.held)
+
+        choices.timePointsOff = setOf("after")
+        assertEquals(setOf("", "before"), choices.selection.timePoints)
+        assertEquals(listOf("P02", "P01"), choices.selection.of(listOf(after, none, before)).map { it.participant })
+        choices.timePointsOff = setOf("", "after")
+        assertEquals(setOf("before"), choices.selection.timePoints)
+        assertEquals(1, choices.held)
+        choices.timePointsOff = setOf("", "after", "before")
+        assertEquals(0, choices.held)
+    }
+
+    @Test
     fun `an export page that was not touched asks for every saved session`() {
         val saved = listOf(finishedSession("P01").record(testEnvironment))
         val choices = ExportChoices(saved, ZoneOffset.UTC)
         assertEquals(com.zsimolabs.tmt.core.SessionSelection(), choices.selection)
         assertEquals(1, choices.held)
         assertFalse(choices.offersTests, "one test: no choice of tests")
+        assertFalse(choices.offersTimePoints, "no time point: no choice of time points")
     }
 
     @Test

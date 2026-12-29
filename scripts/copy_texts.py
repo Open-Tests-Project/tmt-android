@@ -11,7 +11,9 @@ that changes is changed there and copied again, never edited in Strings.kt.
 
 Android's own, kept in this script: the word for a stylus and for a tablet,
 where iOS names Apple's; and three texts that iOS has as signs or as the
-system's words. An address of tmt-ios on GitHub becomes tmt-android's. The
+system's words. Also kept here, until the iOS app has them at COMMIT: the
+four texts of the time point, in the words of the IAT's apps. From the
+commit that has them, the iOS app's sentences are the ones copied. An address of tmt-ios on GitHub becomes tmt-android's. The
 script stops when a copied sentence still names something of Apple's.
 
 The texts of a test (instructions, part titles) are not here: they are in
@@ -65,6 +67,19 @@ def values(text):
 en=values(block('english')); it=values(block('italian'))
 names=[n for n,_ in fields]
 assert list(en)==names and list(it)==names,(set(names)^set(en),set(names)^set(it))
+# The time point, until tmt-ios has it at COMMIT: the words of the IAT's apps
+# (iat/texts/app.md in the shared repository). A name the iOS app has is the
+# iOS app's, and its entry here is not used.
+WAITING={
+    'timePoint':('Time point','Momento della rilevazione'),
+    'timePointNone':('None','Nessuno'),
+    'timePointFooter':('A label saved with every session from now on, for example “before”, “after” or “2”. Leave it empty for none.',
+                       "Un'etichetta salvata con ogni sessione da ora in poi, per esempio “prima”, “dopo” o “2”. Lasciala vuota per non usarla."),
+    'timePoints':('Time points','Momenti della rilevazione'),
+}
+waiting=[n for n in WAITING if n not in names]
+for n in waiting:
+    fields.append((n,'String')); en[n],it[n]=WAITING[n]
 # Android's own words where the iOS ones name an Apple thing.
 ANDROID={'pencil':('Stylus','Pennino')}
 for n,(e,i) in ANDROID.items(): en[n]=e; it[n]=i
@@ -102,7 +117,9 @@ import kotlin.math.roundToLong
  * again, not rewritten here. Android's own: the word for a stylus and for
  * a tablet, where iOS names Apple's; this repository's address in place of
  * the iOS app's; and three texts at the end, which iOS has as signs or as
- * the system's words.
+ * the system's words.'''+(f''' The texts of the time point ({", ".join(waiting)}) are not
+ * yet in the iOS app at that commit: they are the IAT's, kept in the script
+ * until they can be copied.''' if waiting else '')+f'''
  */
 class Strings(
 '''+''.join(f'    val {n}: {"List<String>" if t!="String" else "String"},\n' for n,t in fields)+f'''    // Android's own.
@@ -155,4 +172,4 @@ class Strings(
 }}
 '''
 OUT.write_text(out)
-print(len(fields), 'texts from tmt-ios', commit)
+print(len(fields)-len(waiting), 'texts from tmt-ios', commit, *(['and', len(waiting), 'kept here until it has them:', ', '.join(waiting)] if waiting else []))

@@ -106,6 +106,7 @@ class ResearchModel(private val preferences: SharedPreferences, directory: File)
         TrailInput.entries.firstOrNull { it.id == preferences.getString(INPUT, null) } ?: TrailInput.DRAW,
     )
     private var seedSetting by mutableStateOf(preferences.getLong(SEED, 0).coerceIn(0, TrailSheet.MAXIMUM_SEED))
+    private var timePointSetting by mutableStateOf(preferences.getString(TIME_POINT, "").orEmpty())
 
     // How to answer, for every session.
 
@@ -148,6 +149,20 @@ class ResearchModel(private val preferences: SharedPreferences, directory: File)
 
     /** Whether the start screen asks which hand the participant uses and which they write with. */
     var recordsHand: Boolean by recordsHandFlag::value
+
+    /**
+     * The researcher's label for when in a study the sessions take place
+     * ("before", "after", "2"), as it was typed. Empty for none.
+     */
+    var timePoint: String
+        get() = timePointSetting
+        set(value) {
+            timePointSetting = value
+            preferences.edit().putString(TIME_POINT, value).apply()
+        }
+
+    /** The time point the next session is saved with, when there is one: without spaces around it, and only in research mode. */
+    val currentTimePoint: String? get() = timePoint.trim().takeIf { isEnabled && it.isNotEmpty() }
 
     /** Newest first. */
     var sessions: List<TrailSessionRecord> by mutableStateOf(archive.loadAll())
@@ -234,6 +249,7 @@ class ResearchModel(private val preferences: SharedPreferences, directory: File)
         const val SAME_SHEETS = "researchSameSheets"
         const val RECORDS_HAND = "researchRecordsHand"
         const val SEED = "researchSeed"
+        const val TIME_POINT = "researchTimePoint"
 
         /** How long the countdown lasts, in seconds. */
         const val COUNTDOWN_SECONDS = 3
@@ -241,31 +257,37 @@ class ResearchModel(private val preferences: SharedPreferences, directory: File)
 }
 
 /**
- * What a researcher chooses on the export page: which tests, which days.
- * Untouched, it asks for every saved session.
+ * What a researcher chooses on the export page: which tests, which time
+ * points, which days. Untouched, it asks for every saved session.
  *
  * A day is a day of the device's calendar: the choice of days becomes two
  * instants, the start of the first day and the start of the day after the
  * last, so that a session counts by the instant it started.
  */
 class ExportChoices(private val saved: List<TrailSessionRecord>, private val zone: ZoneId = ZoneId.systemDefault()) {
-    /** One test that can be switched off, with how many saved sessions are of it. */
+    /** One thing that can be switched off, with how many saved sessions have it. */
     class Row(val id: String, val name: String, val sessions: Int)
 
     /** The tests of the saved sessions, in the order of the newest session of each. */
     val tests: List<Row> = saved.groupBy { it.test.id }.map { (id, records) -> Row(id, records.first().test.name, records.size) }
+
+    /** The time points of the saved sessions, by name; a session with none counts as one, "", which comes first. */
+    val timePoints: List<Row> = saved.groupBy { it.timePoint.orEmpty() }
+        .map { (label, records) -> Row(label, label, records.size) }.sortedBy { it.id }
 
     /** The day of the oldest and of the newest saved session. */
     val firstDay: LocalDate? = saved.minOfOrNull { it.startedAt }?.atZone(zone)?.toLocalDate()
     val lastDay: LocalDate? = saved.maxOfOrNull { it.startedAt }?.atZone(zone)?.toLocalDate()
 
     var testsOff: Set<String> by mutableStateOf(emptySet())
+    var timePointsOff: Set<String> by mutableStateOf(emptySet())
     var onlySomeDays: Boolean by mutableStateOf(false)
     var from: LocalDate? by mutableStateOf(firstDay)
     var to: LocalDate? by mutableStateOf(lastDay)
 
-    /** A choice of tests is offered only when there is more than one. */
+    /** A choice of tests is offered only when there is more than one, and so for time points. */
     val offersTests: Boolean get() = tests.size > 1
+    val offersTimePoints: Boolean get() = timePoints.size > 1
 
     /** The choices as the selection an export records. Nothing switched off leaves that part out. */
     val selection: SessionSelection
@@ -275,6 +297,7 @@ class ExportChoices(private val saved: List<TrailSessionRecord>, private val zon
             val days = onlySomeDays && first != null && last != null
             return SessionSelection(
                 tests = if (testsOff.isEmpty()) null else tests.map { it.id }.filterNot { it in testsOff }.toSet(),
+                timePoints = if (timePointsOff.isEmpty()) null else timePoints.map { it.id }.filterNot { it in timePointsOff }.toSet(),
                 from = if (days) first.atStartOfDay(zone).toInstant() else null,
                 before = if (days) last.plusDays(1).atStartOfDay(zone).toInstant() else null,
             )

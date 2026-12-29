@@ -28,6 +28,7 @@ fun session(
     partBRunsOutOfTime: Boolean = false,
     handUsed: TrailSessionRecord.Hand? = null,
     writingHand: TrailSessionRecord.WritingHand? = null,
+    timePoint: String? = null,
 ): TrailSessionRecord {
     val definition = standard()
     val runs = TrailPlan.create(definition, "en", seed).sheets.map { sheet ->
@@ -59,7 +60,7 @@ fun session(
             soundOnReached = false, vibrationOnMistake = false, resultShown = false, countdownSeconds = 3,
         ),
         display = TrailSessionRecord.Display.of(700.0, 0.1, 0.75, 132.0, TrailSessionRecord.Display.DensityBasis.DEVICE_TYPE),
-        environment = testEnvironment, handUsed = handUsed, writingHand = writingHand,
+        environment = testEnvironment, handUsed = handUsed, writingHand = writingHand, timePoint = timePoint,
     )
 }
 
@@ -73,6 +74,65 @@ class RecordTest {
         val read = TrailSessionRecord.load(record.toJson())
         assertTrue(read.handUsed == TrailSessionRecord.Hand.LEFT && read.writingHand == TrailSessionRecord.WritingHand.BOTH)
         assertNull(TrailSessionRecord.load(session().toJson()).handUsed)
+    }
+
+    @Test
+    fun theTimePointIsSavedWithoutSpacesAroundItAndLeftOutWhenEmpty() {
+        val labelled = session(timePoint = "  before \n")
+        assertEquals("before", labelled.timePoint)
+        assertTrue(labelled.toJson().contains("\"timePoint\": \"before\""))
+        assertEquals(labelled, TrailSessionRecord.load(labelled.toJson()))
+        // A space inside the label is part of it.
+        assertEquals("week 2", session(timePoint = " week 2").timePoint)
+
+        // No label, an empty one, one of spaces only: nothing in the file.
+        for (none in listOf(null, "", "   ")) {
+            val record = session(timePoint = none)
+            assertNull(record.timePoint)
+            assertTrue(!record.toJson().contains("timePoint"))
+        }
+        // Written as null it is not there.
+        assertNull(TrailSessionRecord.load(labelled.toJson().replace("\"timePoint\": \"before\"", "\"timePoint\": null")).timePoint)
+
+        // Both tables end with it: the sessions table before the measurement version, the targets table with nothing after.
+        val both = listOf(labelled, session(participant = "P02", start = 1_800_000_500.0))
+        val (first, second) = named(csvRows(TrailSessionRecord.sessionsCsv(both)))
+        assertEquals(listOf("before", ""), listOf(first["time_point"], second["time_point"]))
+        assertEquals(listOf("test_file_sha256", "time_point", "measurement_version"), TrailSessionRecord.sessionColumns.takeLast(3))
+        assertEquals("time_point", TrailSessionRecord.targetColumns.last())
+        val circles = named(csvRows(TrailSessionRecord.targetsCsv(both)))
+        assertEquals(setOf("before"), circles.filter { it["participant"] == "P01" }.map { it.getValue("time_point") }.toSet())
+        assertEquals(setOf(""), circles.filter { it["participant"] == "P02" }.map { it.getValue("time_point") }.toSet())
+    }
+
+    @Test
+    fun theMeasurementVersionIsSavedAndIsTheLastColumnOfTheSessionsTable() {
+        fun column(record: TrailSessionRecord) = named(csvRows(TrailSessionRecord.sessionsCsv(listOf(record))))[0]["measurement_version"]
+
+        // A session saved before the apps wrote it has none: nothing in the file, an empty column.
+        val earlier = session()
+        assertNull(earlier.environment.measurementVersion)
+        assertTrue(!earlier.toJson().contains("measurementVersion"))
+        assertEquals("", column(earlier))
+
+        val measured = earlier.copy(environment = testEnvironment.copy(measurementVersion = MEASUREMENT_VERSION))
+        val text = measured.toJson()
+        assertTrue(text.contains("\"measurementVersion\": $MEASUREMENT_VERSION"))
+        val read = TrailSessionRecord.load(text)
+        assertEquals(measured, read)
+        assertEquals(MEASUREMENT_VERSION.toString(), column(read))
+        assertEquals("measurement_version", TrailSessionRecord.sessionColumns.last())
+        assertEquals("12", column(earlier.copy(environment = testEnvironment.copy(measurementVersion = 12))))
+
+        // Written as null it is not there; 3.0 is the whole number 3; text, a number with a fraction and one below 1 are not read.
+        val line = "\"measurementVersion\": $MEASUREMENT_VERSION"
+        assertEquals(earlier, TrailSessionRecord.load(text.replace(line, "\"measurementVersion\": null")))
+        assertEquals(3, TrailSessionRecord.load(text.replace(line, "\"measurementVersion\": 3.0")).environment.measurementVersion)
+        for (wrong in listOf("\"1\"", "1.5", "true", "0", "-1")) {
+            assertFailsWith<TrailSessionRecordException.Unreadable>(wrong) {
+                TrailSessionRecord.load(text.replace(line, "\"measurementVersion\": $wrong"))
+            }
+        }
     }
 
     @Test
