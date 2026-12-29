@@ -50,6 +50,8 @@ The test is now called "Trail Making Test" everywhere in the app.
 On a dark screen the green is stronger and the large buttons are easier to read.
 The test itself has not changed, and your saved sessions stay on the device.
 
+For studies: you can label the time point of the sessions ("before", "after"), and every session names the app's measurement version.
+
 ## Italiano (it-IT)
 
 **Nome:** Trail Making Test
@@ -87,6 +89,8 @@ In italiano e in inglese. L'app è gratuita e open source (licenza MIT) e fa par
 Il test ora si chiama "Trail Making Test" ovunque nell'app.
 Su uno schermo scuro il verde è più deciso e i pulsanti grandi si leggono meglio.
 Il test in sé non è cambiato, e le sessioni salvate restano sul dispositivo.
+
+Per gli studi: puoi indicare il momento della rilevazione delle sessioni ("prima", "dopo"), e ogni sessione riporta la versione di misura dell'app.
 
 ## Pictures
 
