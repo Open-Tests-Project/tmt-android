@@ -1,6 +1,9 @@
 # Trail making for Android
 
 [![Tests](https://github.com/Open-Tests-Project/tmt-android/actions/workflows/tests.yml/badge.svg)](https://github.com/Open-Tests-Project/tmt-android/actions/workflows/tests.yml)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=Open-Tests-Project_tmt-android&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Open-Tests-Project_tmt-android)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Open-Tests-Project_tmt-android&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Open-Tests-Project_tmt-android)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A trail-making test for Android, written again in Kotlin: circles to connect
 in order, first numbers (part A), then numbers and letters in turn (part B).
